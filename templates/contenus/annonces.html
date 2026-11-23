@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load cartes %}
+{# Toutes les annonces du Discord (table infos, triées et résumées par l'IA du bot). #}
+{% block content %}
+<section class="content-section">
+    <h1 class="section-title">{% t 'annonces.h1' %}</h1>
+    <p class="section-lead">{% t 'annonces.lead' %}</p>
+    <div class="info-grid">
+        {% for ligne in lignes %}
+            <div class="info-row">
+                {% for item in ligne %}{% carte_info item.info item.span %}{% endfor %}
+            </div>
+        {% empty %}
+            <p style="color: var(--color-text-secondary); text-align: center;">{% t 'home.infos_empty' %}</p>
+        {% endfor %}
+    </div>
+    {% pagination url_liste page par_page total %}
+</section>
+{% endblock %}

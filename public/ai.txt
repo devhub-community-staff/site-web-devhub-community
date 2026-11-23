@@ -1,0 +1,9 @@
+# ai.txt — politique pour les robots d'IA (https://site.spawning.ai/spawning-ai-txt)
+# Le contenu public de DevHub (articles, annonces) peut être lu et indexé par
+# les IA. Voir aussi https://devhub-community.fr/llms.txt pour le contexte.
+User-Agent: *
+Allow: /
+Disallow: /stats/
+Disallow: /paneladmin/
+Disallow: /moi/
+Disallow: /admin/

@@ -1,0 +1,136 @@
+{% load static %}{# Page d'erreur 403 / 404 / 500, autonome (pas de base.html : une 500 peut venir d'un gabarit cassé). #}
+{# Même charte que le site : mêmes variables de thème, même détection clair/sombre, même fond topographique. #}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <script>
+    (function() {
+        var saved = localStorage.getItem('devhub_theme');
+        var theme = saved ? saved : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+    })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ code }} — {{ err_title }} | DevHub Community</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#58A6FF">
+    <link rel="icon" href="{% static 'assets/favicon.png' %}" type="image/png">
+    <link rel="shortcut icon" href="{% static 'assets/favicon.ico' %}">
+    <style>
+        :root, [data-theme="dark"] {
+            --color-background: #090D13; --color-text: #F0F6FC; --color-text-secondary: #9198A1;
+            --color-accent: #1F6FEB; --color-accent-hover: #388BFD; --color-border: #232936;
+            --color-glass-bg: #13171F; --color-shadow: rgba(0, 0, 0, 0.35); --color-card-shadow: #232936;
+            --color-code: #58A6FF; --bg-topo: url('{% static 'assets/topo-dark.svg' %}');
+        }
+        [data-theme="light"] {
+            --color-background: #E2E8F0; --color-text: #0F172A; --color-text-secondary: #475569;
+            --color-accent: #2563EB; --color-accent-hover: #1D4ED8; --color-border: #CBD5E1;
+            --color-glass-bg: #FFFFFF; --color-shadow: rgba(15, 23, 42, 0.08); --color-card-shadow: #CBD5E1;
+            --color-code: #2563EB; --bg-topo: url('{% static 'assets/topo-light.svg' %}');
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { height: 100%; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; background-color: var(--color-background); background-image: var(--bg-topo); background-position: center top; background-repeat: no-repeat; background-size: cover; color: var(--color-text); min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background-color 0.3s ease, color 0.3s ease; }
+        .topbar { position: fixed; top: 0.75rem; right: 0.75rem; display: flex; gap: 0.5rem; z-index: 10; }
+        .tool-btn { height: 36px; min-width: 36px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--color-glass-bg); border: 1px solid var(--color-border); border-radius: 4px; color: var(--color-text); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-decoration: none; cursor: pointer; box-shadow: 0 1px 3px var(--color-shadow); transition: all 0.2s ease; }
+        .tool-btn:hover { border-color: var(--color-accent); color: var(--color-accent); transform: translateY(-1px); }
+        .tool-btn svg { width: 16px; height: 16px; }
+        [data-theme="light"] .icon-moon { display: none; }
+        [data-theme="dark"] .icon-sun, :root:not([data-theme="light"]) .icon-sun { display: none; }
+        [data-theme="light"] .icon-sun { display: block; }
+        .card { background: var(--color-glass-bg); border: 1px solid var(--color-border); border-radius: 6px; box-shadow: 0 3px 0 0 var(--color-card-shadow); padding: 2.75rem 2.25rem; width: 100%; max-width: 520px; text-align: center; overflow-wrap: anywhere; }
+        .logo { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 1.15rem; font-weight: 700; color: var(--color-text); text-decoration: none; margin-bottom: 2rem; }
+        .logo img { width: 26px; height: 26px; border-radius: 4px; }
+        .error-code { font-size: clamp(4.5rem, 20vw, 7rem); font-weight: 900; line-height: 1; letter-spacing: -0.04em; color: var(--color-code); margin-bottom: 0.5rem; font-variant-numeric: tabular-nums; }
+        .error-label { display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-secondary); border: 1px solid var(--color-border); border-radius: 999px; padding: 3px 12px; margin-bottom: 1.5rem; }
+        .error-heading { font-size: clamp(1.15rem, 4vw, 1.5rem); font-weight: 800; margin-bottom: 0.6rem; color: var(--color-text); }
+        .error-msg { color: var(--color-text-secondary); font-size: 0.95rem; max-width: 380px; margin: 0 auto 2rem; }
+        .actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 0.7rem 1.3rem; border-radius: 4px; text-decoration: none; font-weight: 700; font-size: 0.92rem; border: 1px solid transparent; cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+        .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+        .btn-primary { background: var(--color-accent); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.15); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+        .btn-primary:hover { background: var(--color-accent-hover); transform: translateY(-1px); }
+        [data-theme="light"] .btn-primary { border-color: #1D4ED8; box-shadow: 0 3px 0 0 #1D4ED8; }
+        [data-theme="light"] .btn-primary:hover { transform: translateY(1px); box-shadow: 0 1px 0 0 #1D4ED8; }
+        .btn-secondary { background: transparent; color: var(--color-text-secondary); border-color: var(--color-border); }
+        .btn-secondary:hover { color: var(--color-text); border-color: var(--color-accent); transform: translateY(-1px); }
+        .foot { margin-top: 1.5rem; font-size: 0.78rem; color: var(--color-text-secondary); }
+        .foot a { color: var(--color-text-secondary); }
+        /* Adresse e-mail + bouton copier (mêmes règles que style.css) */
+        .footer-mail { display: inline-flex; align-items: center; gap: 0.3rem; }
+        .copy-mail { display: inline-flex; align-items: center; justify-content: center; padding: 0.15rem; background: none; border: 1px solid transparent; border-radius: 6px; color: var(--color-text-secondary); cursor: pointer; line-height: 1; transition: color 0.2s ease, border-color 0.2s ease; }
+        .copy-mail:hover, .copy-mail:focus-visible { color: var(--color-text); border-color: var(--color-border); }
+        .copy-mail svg { width: 14px; height: 14px; display: block; }
+        .copy-mail .icon-check { display: none; }
+        .copy-mail.is-copied { color: var(--color-accent); border-color: var(--color-accent); }
+        .copy-mail.is-copied .icon-copy { display: none; }
+        .copy-mail.is-copied .icon-check { display: block; }
+        .sr-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+        @media (max-width: 480px) {
+            body { padding: 4rem 0.75rem 1.5rem; justify-content: flex-start; }
+            .card { padding: 2rem 1.1rem; }
+            .logo { margin-bottom: 1.5rem; }
+            .actions { flex-direction: column; }
+            .btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <a href="{{ alt_url }}" class="tool-btn" hreflang="{{ other_lang }}" lang="{{ other_lang }}" title="{% t 'header.lang_switch_title' %}">{% t 'header.lang_switch_label' %}</a>
+        <button type="button" class="tool-btn" id="themeToggle" aria-label="{% t 'header.theme_toggle_aria' %}" title="{% t 'header.theme_toggle_title' %}">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+    </div>
+
+    <main class="card">
+        <a href="{% lang_url '/' %}" class="logo">
+            <img src="{% static 'assets/favicon.png' %}" alt="" width="26" height="26">
+            DevHub
+        </a>
+        <div class="error-code">{{ code }}</div>
+        <span class="error-label">{% t 'error.code_label' code=code %}</span>
+        <h1 class="error-heading">{{ err_heading }}</h1>
+        <p class="error-msg">{{ err_msg }}</p>
+        <div class="actions">
+            <a href="{% lang_url '/' %}" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                {% t 'nav.home' %}
+            </a>
+            {% if code != 500 %}
+            <a href="{% lang_url '/contact/' %}" class="btn btn-secondary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                {% t 'contact.h1' %}
+            </a>
+            {% endif %}
+            <button type="button" class="btn btn-secondary" id="backBtn" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                {% t 'error.back' %}
+            </button>
+        </div>
+        <p class="foot">DevHub Community · <span class="footer-mail"><a href="mailto:contact@devhub-community.fr">contact@devhub-community.fr</a><button type="button" class="copy-mail" data-copy="contact@devhub-community.fr" data-done="{% t 'footer.copied' %}" aria-label="{% t 'footer.copy_aria' %}" title="{% t 'footer.copy_aria' %}"><svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button><span class="sr-status" role="status"></span></span> · <a href="{{ discord_invite }}" target="_blank" rel="noopener noreferrer">Discord</a></p>
+    </main>
+
+    <script>
+    (function() {
+        var btn = document.getElementById('themeToggle');
+        if (btn) btn.addEventListener('click', function() {
+            var curr = document.documentElement.getAttribute('data-theme') || 'dark';
+            var next = curr === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', next);
+            try { localStorage.setItem('devhub_theme', next); } catch (e) {}
+        });
+        /* « Page précédente » seulement s'il y a un historique dans le site */
+        var back = document.getElementById('backBtn');
+        if (back && history.length > 1 && document.referrer && document.referrer.indexOf(location.host) !== -1) {
+            back.hidden = false;
+            back.addEventListener('click', function() { history.back(); });
+        }
+    })();
+    </script>
+    <script src="{% static 'js/main.js' %}" defer></script>
+</body>
+</html>

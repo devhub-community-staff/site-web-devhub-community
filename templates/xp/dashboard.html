@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{# Dashboard public de la communauté : le serveur en chiffres, sans connexion (ancien dashboard.php). #}
+{% block head %}
+<style>
+.dash-hero { text-align: center; padding: 2.5rem 0 1rem; }
+.dash-hero h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; margin-bottom: .6rem; color: var(--color-text); }
+.dash-hero p  { color: var(--color-text-secondary); max-width: 640px; margin: 0 auto 1.4rem; }
+.dash-hero .btn-primary-glow { display: inline-flex; }
+
+.dash-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin-bottom: 2.5rem; }
+.dash-kpi  { padding: 1.3rem 1.4rem; }
+.dash-kpi .k-label { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-secondary); display: flex; gap: .5rem; align-items: center; }
+.dash-kpi .k-value { font-size: 2.2rem; font-weight: 900; line-height: 1.1; margin-top: .4rem; color: var(--color-card-title); }
+.dash-kpi .k-sub   { font-size: .82rem; color: var(--color-text-secondary); margin-top: .35rem; }
+
+.dash-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 2rem; }
+.dash-block h2 { font-size: 1.15rem; font-weight: 800; margin-bottom: 1rem; color: var(--color-card-title); display: flex; align-items: center; gap: .6rem; }
+.dash-tops-filtre { display: flex; justify-content: flex-end; gap: .4rem; margin-bottom: .8rem; font-size: .82rem; }
+.dash-tops-filtre a { padding: 3px 12px; border-radius: 999px; border: 1px solid var(--color-glass-border); color: var(--color-text-secondary); text-decoration: none; }
+.dash-tops-filtre a.on { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+.dash-block h2 small { font-weight: 500; color: var(--color-text-secondary); font-size: .8rem; margin-left: auto; }
+
+.dash-curve svg { width: 100%; height: auto; display: block; }
+.dash-curve .axe { display: flex; justify-content: space-between; font-size: .74rem; color: var(--color-text-secondary); margin-top: .4rem; }
+
+.dash-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .45rem; }
+.dash-list li { display: grid; grid-template-columns: 2rem 36px 1fr auto; gap: .7rem; align-items: center; padding: .5rem .6rem; border-radius: 8px; border: 1px solid transparent; }
+.dash-list li:hover { border-color: var(--color-glass-border); background: rgba(88, 166, 255, .05); }
+.dash-list .rang { font-weight: 900; color: var(--color-text-secondary); text-align: center; }
+.dash-list li:nth-child(1) .rang { color: #E3B341; }
+.dash-list li:nth-child(2) .rang { color: #B5BDC6; }
+.dash-list li:nth-child(3) .rang { color: #CD7F32; }
+.dash-list img, .dash-list .noav { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: var(--color-border); }
+.dash-list .nom { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--color-text); }
+.dash-list .nom small { display: block; font-weight: 500; font-size: .74rem; color: var(--color-text-secondary); }
+.dash-list .pts { font-weight: 800; color: var(--color-accent-hover); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dash-list .pts small { font-weight: 500; color: var(--color-text-secondary); }
+.dash-vide { color: var(--color-text-secondary); font-size: .9rem; padding: .6rem 0; }
+
+.dash-niveaux { display: flex; flex-direction: column; gap: .5rem; }
+.dash-niveaux .niv { display: grid; grid-template-columns: 6.5rem 1fr 2.5rem; gap: .7rem; align-items: center; font-size: .86rem; }
+.dash-niveaux .niv .lbl { color: var(--color-text); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dash-niveaux .niv .lbl small { color: var(--color-text-secondary); font-weight: 500; }
+.dash-niveaux .barre { height: 10px; border-radius: 999px; background: rgba(255,255,255,.06); overflow: hidden; border: 1px solid var(--color-glass-border); }
+.dash-niveaux .barre i { display: block; height: 100%; background: linear-gradient(90deg, var(--color-accent), var(--color-accent-hover)); border-radius: 999px; }
+.dash-niveaux .nb { text-align: right; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+
+.dash-bareme { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .8rem; }
+.dash-bareme div { padding: .8rem .9rem; border: 1px solid var(--color-glass-border); border-radius: 8px; font-size: .86rem; color: var(--color-text-secondary); }
+.dash-bareme b { display: block; color: var(--color-text); margin-bottom: .2rem; }
+.dash-maj { text-align: center; font-size: .78rem; color: var(--color-text-secondary); margin-top: 2rem; }
+</style>
+{% endblock %}
+{% block content %}
+<section class="content-section dash-hero">
+    <h1>{% t 'dash.h1' %}</h1>
+    <p>{% t 'dash.lead' n=fenetre %}</p>
+    <a href="{% url 'xp:moi' %}" class="btn-primary-glow"><i class="fas fa-user-astronaut" style="margin-right:.5rem"></i>{% t 'dash.cta_moi' %}</a>
+</section>
+
+<section class="content-section" style="padding-top: 0;">
+    <div class="dash-kpis">
+        <div class="glass-card dash-kpi">
+            <div class="k-label"><i class="fas fa-users"></i> {% t 'dash.kpi_membres' %}</div>
+            <div class="k-value">{% if serveur %}{{ serveur.membres_humains|xp_int }}{% else %}—{% endif %}</div>
+            <div class="k-sub">{% if serveur %}{% t 'dash.kpi_membres_sub' n=serveur.membres_total|xp_int %}{% else %}{% t 'dash.bientot' %}{% endif %}</div>
+        </div>
+        <div class="glass-card dash-kpi">
+            <div class="k-label"><i class="fas fa-circle" style="color:#3BA55C;font-size:.6rem"></i> {% t 'dash.kpi_enligne' %}</div>
+            <div class="k-value">{% if serveur %}{{ serveur.en_ligne|xp_int }}{% else %}—{% endif %}</div>
+            <div class="k-sub">{% if serveur %}{% t 'dash.kpi_enligne_sub' n=serveur.en_ligne_max|xp_int %}{% else %}{% t 'dash.bientot' %}{% endif %}</div>
+        </div>
+        <div class="glass-card dash-kpi">
+            <div class="k-label"><i class="fas fa-bolt"></i> {% t 'dash.kpi_actifs' n=fenetre %}</div>
+            <div class="k-value">{{ bilan.actifs|xp_int }}</div>
+            <div class="k-sub">{% t 'dash.kpi_actifs_sub' p=bilan.points|xp_fmt %}</div>
+        </div>
+        <div class="glass-card dash-kpi">
+            <div class="k-label"><i class="fas fa-comments"></i> {% t 'dash.kpi_messages' n=fenetre %}</div>
+            <div class="k-value">{{ bilan.messages|xp_int }}</div>
+            <div class="k-sub">{% t 'dash.kpi_messages_sub' h=heures_vocal|xp_fmt %}</div>
+        </div>
+    </div>
+
+    <div class="glass-card dash-block dash-curve" style="margin-bottom: 2rem;">
+        <h2><i class="fas fa-chart-area"></i> {% t 'dash.courbe_titre' %} <small>{% t 'dash.courbe_total' p=c_total|xp_fmt %}</small></h2>
+        {% if c_total > 0 %}
+        <svg viewBox="0 -4 {{ c_larg }} {{ c_haut_vb }}" preserveAspectRatio="none" role="img" aria-label="{% t 'dash.courbe_titre' %}">
+            <defs>
+                <linearGradient id="dashAire" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--color-accent-hover)" stop-opacity=".45"/>
+                    <stop offset="100%" stop-color="var(--color-accent-hover)" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+            <polygon points="{{ c_aire }}" fill="url(#dashAire)"/>
+            <polyline points="{{ c_ligne }}" fill="none" stroke="var(--color-accent-hover)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div class="axe">
+            <span>{{ courbe.0.jour|xp_date }}</span>
+            <span>{% t 'dash.courbe_pic' p=c_max|xp_fmt %}</span>
+            <span>{{ courbe|last|get:'jour'|xp_date }}</span>
+        </div>
+        {% else %}
+        <p class="dash-vide">{% t 'dash.bientot' %}</p>
+        {% endif %}
+    </div>
+
+    <div class="dash-tops-filtre" role="group" aria-label="{% t 'dash.filtre_staff' %}">
+        <a href="?" class="{% if not avec_staff %}on{% endif %}"{% if not avec_staff %} aria-current="true"{% endif %}>{% t 'dash.sans_staff' %}</a>
+        <a href="?staff=1" class="{% if avec_staff %}on{% endif %}"{% if avec_staff %} aria-current="true"{% endif %}>{% t 'dash.avec_staff' %}</a>
+    </div>
+    <div class="dash-grid2">
+        <div class="glass-card dash-block">
+            <h2><i class="fas fa-fire"></i> {% t 'dash.top_actifs' n=fenetre %}</h2>
+            {% if not devhub_user %}
+            {# Compte non lié : les classements ne sont pas rendus, seulement le verrou #}
+            {% include "membres/verrou.html" with lignes='12345' %}
+            {% elif top_act %}
+            <ol class="dash-list">
+                {% for m in top_act %}
+                <li>
+                    <span class="rang">{{ forloop.counter }}</span>
+                    {% if m.avatar_url %}<img src="{{ m.avatar_url }}?size=64" alt="" loading="lazy" width="36" height="36">{% else %}<span class="noav"></span>{% endif %}
+                    <span class="nom">{{ m.username }}
+                        <small>{% t 'dash.niveau_n' n=m.niveau nom=m.niveau_nom|default:'' %}{% if m.est_staff %} · staff{% endif %}</small>
+                    </span>
+                    <span class="pts">{{ m.activite_14j|xp_fmt }} <small>XP</small></span>
+                </li>
+                {% endfor %}
+            </ol>
+            {% else %}<p class="dash-vide">{% t 'dash.bientot' %}</p>{% endif %}
+        </div>
+
+        <div class="glass-card dash-block">
+            <h2><i class="fas fa-trophy"></i> {% t 'dash.top_xp' %}</h2>
+            {% if not devhub_user %}
+            {% include "membres/verrou.html" with lignes='12345' %}
+            {% elif top_xp %}
+            <ol class="dash-list">
+                {% for m in top_xp %}
+                <li>
+                    <span class="rang">{{ forloop.counter }}</span>
+                    {% if m.avatar_url %}<img src="{{ m.avatar_url }}?size=64" alt="" loading="lazy" width="36" height="36">{% else %}<span class="noav"></span>{% endif %}
+                    <span class="nom">{{ m.username }}
+                        <small>{% t 'dash.niveau_n' n=m.niveau nom=m.niveau_nom|default:'' %} · {% t 'dash.jours_actifs' n=m.jours_actifs %}</small>
+                    </span>
+                    <span class="pts">{{ m.xp_gagne|xp_fmt }} <small>pts</small></span>
+                </li>
+                {% endfor %}
+            </ol>
+            {% else %}<p class="dash-vide">{% t 'dash.bientot' %}</p>{% endif %}
+        </div>
+
+        <div class="glass-card dash-block">
+            <h2><i class="fas fa-layer-group"></i> {% t 'dash.niveaux_titre' %}</h2>
+            <div class="dash-niveaux">
+                {% for n in niveaux %}
+                <div class="niv">
+                    <span class="lbl">{{ n.niveau }} · {{ n.nom }}</span>
+                    <span class="barre"><i style="width: {{ n.nb|pct_min:niv_max }}%"></i></span>
+                    <span class="nb">{{ n.nb }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="glass-card dash-block">
+            <h2><i class="fas fa-book-open"></i> {% t 'dash.bareme_titre' %}</h2>
+            <div class="dash-bareme">
+                <div><b>{% t 'dash.bareme_msg' %}</b>{% t 'dash.bareme_msg_txt' %}</div>
+                <div><b>{% t 'dash.bareme_aide' %}</b>{% t 'dash.bareme_aide_txt' %}</div>
+                <div><b>{% t 'dash.bareme_projet' %}</b>{% t 'dash.bareme_projet_txt' %}</div>
+                <div><b>{% t 'dash.bareme_vocal' %}</b>{% t 'dash.bareme_vocal_txt' %}</div>
+                <div><b>{% t 'dash.bareme_regul' %}</b>{% t 'dash.bareme_regul_txt' %}</div>
+                <div><b>{% t 'dash.bareme_xp' n=fenetre %}</b>{% t 'dash.bareme_xp_txt' n=fenetre %}</div>
+            </div>
+        </div>
+    </div>
+
+    <p class="dash-maj">{% t 'dash.maj' d=maj|xp_date:'heure' %}</p>
+</section>
+<script>
+/* Les boutons Membres / Membres + staff rechargent la page : on garde la position de scroll au lieu de remonter en haut. */
+(function () {
+    var cle = 'dash_scroll';
+    document.querySelectorAll('.dash-tops-filtre a').forEach(function (a) {
+        a.addEventListener('click', function () {
+            try { sessionStorage.setItem(cle, String(window.scrollY)); } catch (e) {}
+        });
+    });
+    try {
+        var y = sessionStorage.getItem(cle);
+        if (y !== null) {
+            sessionStorage.removeItem(cle);
+            window.scrollTo(0, parseInt(y, 10) || 0);
+        }
+    } catch (e) {}
+})();
+</script>
+{% endblock %}

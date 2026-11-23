@@ -1,0 +1,8 @@
+# Site DevHub Community — dépendances Python (voir docs/INSTALL.md)
+Django>=5.2,<5.3
+PyMySQL>=1.1          # pilote MySQL/MariaDB pur Python (pas de compilation)
+requests>=2.31        # appels à l'API Discord, webhook, Mistral
+Pillow>=10.0          # réduction des photos de profil téléversées (fiches For Hire)
+dicebear-core>=10.7   # avatar par défaut des fiches For Hire, généré en local (style Glyphs)
+dicebear-styles>=10.6 # définitions des styles DiceBear (glyphs.json)
+gunicorn>=22.0        # serveur WSGI en production (systemd + nginx)

@@ -1,0 +1,8 @@
+# Politique de signalement des failles — DevHub Community
+# https://securitytxt.org/
+Contact: https://devhub-community.fr/contact/
+Contact: https://discord.gg/dZsnP4XQd8
+Expires: 2027-09-30T00:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://devhub-community.fr/.well-known/security.txt
+Policy: https://devhub-community.fr/mentions-legales/#securite

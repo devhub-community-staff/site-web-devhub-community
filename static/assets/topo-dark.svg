@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="topoAccentDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1F6FEB" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#388BFD" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+
+  <!-- MASSIF PRINCIPAL : HAUT-DROIT ET FLANC DROIT (Inspiration Image 3) -->
+  <path d="M1050,-50 C1120,160 1310,230 1230,480 C1150,710 1420,870 1600,920 C1760,960 1900,1050 2000,1150 L2000,-50 Z" 
+        fill="rgba(31, 111, 235, 0.02)"/>
+
+  <!-- Courbes concentriques du massif droit -->
+  <g fill="none">
+    <path d="M970,-50 C1040,180 1230,250 1150,510 C1070,740 1340,890 1520,950 C1700,1000 1840,1080 1970,1150" stroke="rgba(255,255,255,0.03)" stroke-width="1.2"/>
+    <path d="M1010,-50 C1080,170 1270,240 1190,495 C1110,725 1380,880 1560,935 C1730,980 1870,1070 1985,1150" stroke="rgba(255,255,255,0.06)" stroke-width="1.2"/>
+    
+    <!-- Ligne maitresse accentuee (Crete) -->
+    <path d="M1050,-50 C1120,160 1310,230 1230,480 C1150,710 1420,870 1600,920 C1760,960 1900,1050 2000,1150" stroke="url(#topoAccentDark)" stroke-width="2"/>
+    
+    <path d="M1100,-50 C1170,140 1350,210 1280,460 C1200,680 1470,840 1640,900 C1800,930 1930,1020 2015,1150" stroke="rgba(255,255,255,0.06)" stroke-width="1.2"/>
+    <path d="M1150,-50 C1220,120 1390,190 1330,440 C1250,650 1520,810 1680,880 C1830,900 1960,990 2030,1150" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    <path d="M1210,-50 C1280,100 1440,170 1380,420 C1300,620 1570,780 1730,860 C1870,880 1990,960 2045,1150" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+    <path d="M1270,-50 C1340,80 1490,150 1430,400 C1350,590 1620,750 1780,840 C1910,860 2020,930 2060,1150" stroke="rgba(255,255,255,0.025)" stroke-width="0.8"/>
+
+    <!-- Sommet geologique / Boucle fermee en haut a droite -->
+    <path d="M1670,60 C1800,90 1850,210 1790,290 C1710,360 1570,300 1550,190 C1530,120 1580,50 1670,60 Z" stroke="rgba(255,255,255,0.05)" stroke-width="1.2"/>
+    <path d="M1680,100 C1770,120 1810,200 1760,255 C1700,305 1600,270 1590,195 C1580,150 1610,95 1680,100 Z" stroke="url(#topoAccentDark)" stroke-width="1.6"/>
+    <path d="M1690,135 C1740,150 1770,195 1740,225 C1700,260 1640,240 1630,195 C1620,165 1640,130 1690,135 Z" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+  </g>
+
+  <!-- CONTREPOINT NATUREL ASYMETRIQUE : BAS GAUCHE SEULEMENT -->
+  <g fill="none">
+    <path d="M-60,750 C180,780 260,890 230,1010 C200,1110 100,1130 -60,1150" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+    <path d="M-60,810 C140,840 210,920 190,1015 C170,1095 85,1120 -60,1150" stroke="rgba(255,255,255,0.06)" stroke-width="1.2"/>
+    <path d="M-60,870 C100,900 150,960 140,1030 C130,1085 65,1110 -60,1150" stroke="url(#topoAccentDark)" stroke-width="1.6"/>
+    <path d="M-60,930 C60,950 100,990 90,1040 C80,1080 45,1100 -60,1150" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+  </g>
+</svg>

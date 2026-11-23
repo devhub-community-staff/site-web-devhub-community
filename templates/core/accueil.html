@@ -1,0 +1,231 @@
+{% extends "base.html" %}{% load cartes %}
+{# Accueil (ancien index.php) : hero + widget, aperçu dashboard (global + perso), dernières annonces, derniers projets, CTA. #}
+{% block head %}
+<style>
+.hero-with-widget { display: grid; grid-template-columns: 350px 1fr; gap: 3.5rem; align-items: center; text-align: left; max-width: 1050px; margin: 0 auto; padding: 2rem 0; }
+.hero-with-widget .hero-content { order: 2; }
+.hero-with-widget .subtitle { margin-left: 0; margin-right: 0; }
+.hero-widget { order: 1; display: flex; justify-content: center; }
+.hero-widget iframe { width: 350px; height: 500px; max-width: 100%; border: 0; border-radius: 12px; display: block; }
+.hero-actions { display: flex; gap: 15px; flex-wrap: wrap; justify-content: flex-start; }
+.btn-discord { background: rgba(88, 166, 255, 0.08); color: var(--color-text); padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: var(--font-weight-bold); border: 1px solid var(--color-border); display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s ease; }
+.btn-discord:hover { border-color: rgba(88, 166, 255, 0.5); background: rgba(88, 166, 255, 0.15); transform: translateY(-2px); }
+@media (max-width: 850px) {
+    .hero-with-widget { grid-template-columns: 1fr; text-align: center; gap: 2.5rem; padding: 1rem 0; }
+    .hero-with-widget .hero-content { order: 1; }
+    .hero-widget { order: 2; }
+    .hero-with-widget .hero-actions { justify-content: center; }
+    .hero-with-widget .subtitle { margin-left: auto; margin-right: auto; }
+}
+
+/* Aperçu du dashboard */
+.home-dash { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; align-items: stretch; }
+@media (max-width: 900px) { .home-dash { grid-template-columns: 1fr; } }
+.home-dash h3 { font-size: 1.05rem; font-weight: 800; color: var(--color-card-title); margin-bottom: 1rem; display: flex; align-items: center; gap: .6rem; }
+.hd-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .8rem; margin-bottom: 1.2rem; }
+.hd-kpi { padding: .8rem .9rem; border: 1px solid var(--color-glass-border); border-radius: 10px; }
+.hd-kpi b { display: block; font-size: 1.6rem; font-weight: 900; color: var(--color-card-title); line-height: 1.1; }
+.hd-kpi span { font-size: .74rem; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .06em; }
+.hd-top { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .3rem; }
+.hd-top li { display: grid; grid-template-columns: 1.4rem 28px 1fr auto; gap: .6rem; align-items: center; font-size: .88rem; padding: .3rem .4rem; border-radius: 6px; }
+.hd-top li:hover { background: rgba(88,166,255,.06); }
+.hd-top .r { font-weight: 800; color: var(--color-text-secondary); text-align: center; }
+.hd-top img, .hd-top .noav { width: 28px; height: 28px; border-radius: 50%; background: var(--color-border); }
+.hd-top .n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text); font-weight: 600; }
+.hd-top .n small { color: var(--color-text-secondary); font-weight: 500; }
+.hd-top .p { font-weight: 800; color: var(--color-accent-hover); white-space: nowrap; }
+.hd-link { margin-top: auto; padding-top: 1.2rem; }
+.hd-link a { color: var(--color-accent-hover); text-decoration: none; font-weight: 600; font-size: .9rem; }
+.hd-link a:hover { text-decoration: underline; }
+
+.hd-moi { display: flex; flex-direction: column; }
+.hd-moi .qui { display: flex; align-items: center; gap: .8rem; margin-bottom: 1rem; }
+.hd-moi .qui img { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--color-glass-border); }
+.hd-moi .qui b { display: block; color: var(--color-text); font-size: 1.05rem; }
+.hd-moi .qui span { color: var(--color-text-secondary); font-size: .82rem; }
+.hd-moi .chiffres { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-bottom: 1rem; }
+.hd-moi .barre { height: 10px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--color-glass-border); overflow: hidden; }
+.hd-moi .barre i { display: block; height: 100%; background: linear-gradient(90deg, var(--color-accent), var(--color-accent-hover)); border-radius: 999px; }
+.hd-moi .vers { font-size: .8rem; color: var(--color-text-secondary); margin-top: .5rem; }
+.hd-niveaux { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .3rem .8rem; }
+.hd-niveaux li { display: grid; grid-template-columns: 1.4rem 1fr auto; gap: .4rem; align-items: baseline; font-size: .8rem; }
+.hd-niveaux li span { font-weight: 800; color: var(--color-text-secondary); text-align: center; }
+.hd-niveaux li b { color: var(--color-text); font-weight: 600; }
+.hd-niveaux li small { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.hd-moi p.invite { color: var(--color-text-secondary); font-size: .92rem; margin-bottom: 1.2rem; }
+.hd-moi .btn-login { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; padding: .75rem 1.2rem; border-radius: 10px; background: #5865F2; color: #fff; font-weight: 700; text-decoration: none; }
+.hd-moi .btn-login:hover { background: #4752C4; }
+
+/* Annonces / projets en ligne : les dernières cartes côte à côte, la dernière part en fondu sous le bouton « voir tout ». */
+.home-row-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.4rem; flex-wrap: wrap; }
+.home-row-head h2 { font-size: 1.7rem; font-weight: 800; margin: 0; color: var(--color-text); }
+.home-row-head span { color: var(--color-text-secondary); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+.home-row { position: relative; overflow: hidden; }
+.home-row-track { display: flex; gap: 1.5rem; align-items: stretch; }
+.home-row-track > * { flex: 0 0 340px; max-width: 340px; }
+.home-row-fade { position: absolute; top: 0; right: 0; bottom: 0; width: 42%; display: flex; align-items: center; justify-content: flex-end; padding-right: 1.5rem; pointer-events: none; background: linear-gradient(90deg, rgba(9, 13, 19, 0) 0%, var(--color-background) 60%); }
+.home-row-fade a { pointer-events: auto; display: inline-flex; }
+[data-theme="light"] .home-row-fade { background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, var(--color-background) 60%); }
+@media (max-width: 850px) {
+    .home-row-track { flex-direction: column; }
+    .home-row-track > * { flex: 0 0 auto; max-width: none; }
+    .home-row-track > :nth-child(n+3) { display: none; }
+    .home-row-fade { width: auto; left: 0; top: 55%; justify-content: center; padding: 0; align-items: flex-end; padding-bottom: 1rem; background: linear-gradient(180deg, rgba(9, 13, 19, 0) 0%, var(--color-background) 70%); }
+    [data-theme="light"] .home-row-fade { background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, var(--color-background) 70%); }
+}
+
+
+/* Mobile (refonte du 18/09) */
+@media (max-width: 850px) {
+    .hero-with-widget { gap: 2rem; padding: 0.5rem 0 0; }
+    .hero-widget iframe { height: 420px; }
+    .hero-with-widget .hero-actions { gap: 10px; }
+    .hero-actions .btn-primary-glow, .hero-actions .btn-discord { padding: 0.65rem 1rem; font-size: 0.95rem; }
+    .home-dash { gap: 1.25rem; }
+    .home-row-head h2 { font-size: 1.4rem; }
+    .home-row-track { gap: 1.25rem; }
+    .info-grid { gap: 1.25rem; }
+    .info-row { gap: 1.25rem; }
+    .info-card-featured .card-header h3 { font-size: 1.35rem; }
+}
+</style>
+{% endblock %}
+{% block content %}
+<section class="hero-section hero-with-widget">
+    <div class="hero-content">
+        <h1>{% t 'home.hero_h1' %}</h1>
+        <p class="subtitle">{% t 'home.hero_subtitle' %}</p>
+        <div class="hero-actions">
+            <a href="{% url 'contenus:projets' %}" class="btn-primary-glow">{% t 'home.explore' %}</a>
+            <a href="{{ discord_invite }}" target="_blank" rel="noopener noreferrer" class="btn-discord">
+                <i class="fab fa-discord"></i> {% t 'home.join_discord' %}
+            </a>
+        </div>
+    </div>
+    <div class="hero-widget">
+        <iframe
+            id="discordWidgetIframe"
+            title="{% t 'home.widget_title' %}"
+            data-src="https://discord.com/widget?id={{ discord_widget_id }}&theme=dark"
+            allowtransparency="true"
+            frameborder="0"
+            loading="lazy"
+            sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+        <script>
+        (function() {
+            var iframe = document.getElementById('discordWidgetIframe');
+            if (!iframe) return;
+            function loadWidget() {
+                if (iframe.dataset.src && !iframe.src) { iframe.src = iframe.dataset.src; }
+            }
+            if ('IntersectionObserver' in window) {
+                var obs = new IntersectionObserver(function(entries) {
+                    if (entries[0].isIntersecting) { loadWidget(); obs.disconnect(); }
+                }, { rootMargin: '300px' });
+                obs.observe(iframe);
+            } else {
+                setTimeout(loadWidget, 1500);
+            }
+        })();
+        </script>
+    </div>
+</section>
+
+<section id="dashboard" class="content-section">
+    <h2 class="section-title">{% t 'home.dash_title' %}</h2>
+    <div class="home-dash">
+        <div class="glass-card">
+            <h3><i class="fas fa-chart-line"></i> {% t 'nav.dashboard' %}</h3>
+            <div class="hd-kpis">
+                <div class="hd-kpi"><b>{% if serveur %}{{ serveur.membres_humains|xp_int }}{% else %}—{% endif %}</b><span>{% t 'dash.kpi_membres' %}</span></div>
+                <div class="hd-kpi"><b>{% if serveur %}{{ serveur.en_ligne|xp_int }}{% else %}—{% endif %}</b><span>{% t 'dash.kpi_enligne' %}</span></div>
+                <div class="hd-kpi"><b>{{ bilan.actifs|xp_int }}</b><span>{% t 'dash.kpi_actifs' n=fenetre %}</span></div>
+                <div class="hd-kpi"><b>{{ bilan.messages|xp_int }}</b><span>{% t 'dash.kpi_messages' n=fenetre %}</span></div>
+            </div>
+            {% if devhub_user %}
+            {% if top %}
+            <h3 style="font-size:.92rem"><i class="fas fa-fire"></i> {% t 'home.dash_top' n=fenetre %}</h3>
+            <ol class="hd-top">
+                {% for m in top %}
+                <li>
+                    <span class="r">{{ forloop.counter }}</span>
+                    {% if m.avatar_url %}<img src="{{ m.avatar_url }}?size=64" alt="" loading="lazy" width="28" height="28">{% else %}<span class="noav"></span>{% endif %}
+                    <span class="n">{{ m.username }} <small>· {% t 'dash.niveau_n' n=m.niveau nom=m.niveau_nom|default:'' %}</small></span>
+                    <span class="p">{{ m.activite_14j|xp_fmt }} XP</span>
+                </li>
+                {% endfor %}
+            </ol>
+            {% endif %}
+            {% else %}
+            {# Sans compte lié : aucun membre, aucun XP dans le HTML, juste le verrou #}
+            <h3 style="font-size:.92rem"><i class="fas fa-lock"></i> {% t 'home.dash_top' n=fenetre %}</h3>
+            {% include "membres/verrou.html" %}
+            {% endif %}
+            <div class="hd-link"><a href="{% url 'xp:dashboard' %}">{% t 'home.dash_more' %} &rarr;</a></div>
+        </div>
+
+        <div class="glass-card hd-moi">
+            <h3><i class="fas fa-user-astronaut"></i> {% t 'home.dash_moi_title' %}</h3>
+            {% if membre %}
+                <div class="qui">
+                    {% if membre.avatar %}<img src="{{ membre.avatar }}" alt="" width="48" height="48">{% endif %}
+                    <div>
+                        <b>{{ membre.username }}</b>
+                        <span>{% t 'moi.niveau_ligne' n=prog.niveau nom=prog.nom %}</span>
+                    </div>
+                </div>
+                <div class="chiffres">
+                    <div class="hd-kpi"><b>{{ fiche.activite_14j|default:0|xp_fmt }}</b><span>{% t 'moi.kpi_xp' j=fenetre %}</span></div>
+                    <div class="hd-kpi"><b>{{ fiche.xp_gagne|default:0|xp_fmt }}</b><span>{% t 'moi.kpi_cumul' %}</span></div>
+                </div>
+                <div class="barre"><i style="width: {{ prog.pct }}%"></i></div>
+                <div class="vers">
+                    {% if prog.suivant is not None %}{% t 'moi.niveau_suivant' xp=prog.manque|xp_fmt n=prog.suivant nom=prog.suivant_nom %}{% else %}{% t 'moi.niveau_max' %}{% endif %}
+                    {% if rangs.activite %}<br>{% t 'moi.rang_activite' r=rangs.activite n=rangs.membres j=fenetre %}{% endif %}
+                </div>
+                <div class="hd-link"><a href="{% url 'xp:moi' %}">{% t 'home.dash_moi_more' %} &rarr;</a></div>
+            {% else %}
+                <p class="invite">{% t 'home.dash_moi_login' %}</p>
+                <a href="{% url 'xp:moi' %}" class="btn-login" rel="nofollow"><i class="fab fa-discord"></i> {% t 'home.dash_moi_more' %}</a>
+                {# Sans connexion : l'échelle des niveaux, pour que la carte serve quand même à quelque chose #}
+                <h3 style="font-size:.92rem; margin-top:1.4rem"><i class="fas fa-layer-group"></i> {% t 'home.dash_niveaux' %}</h3>
+                <ol class="hd-niveaux">
+                    {% for n in niveaux %}
+                    <li><span>{{ n.niveau }}</span><b>{{ n.nom }}</b><small>{{ n.xp_requis|xp_fmt }} XP</small></li>
+                    {% endfor %}
+                </ol>
+                <div class="hd-link"><a href="{% url 'xp:dashboard' %}">{% t 'dash.bareme_titre' %} &rarr;</a></div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section id="infos" class="content-section">
+    <div class="home-row-head"><h2>{% t 'home.infos_title' %}</h2><span>{% t 'home.infos_latest' %}</span></div>
+    {% if infos %}
+    <div class="home-row">
+        <div class="home-row-track">
+            {% for info in infos %}{% carte_info info 6 %}{% endfor %}
+        </div>
+        <div class="home-row-fade"><a href="{% url 'contenus:annonces' %}" class="btn-primary-glow">{% t 'home.voir_tout' %} <i class="fas fa-arrow-right" style="margin-left:.5rem"></i></a></div>
+    </div>
+    {% else %}
+        <p style="color: var(--color-text-secondary);">{% t 'home.infos_empty' %}</p>
+    {% endif %}
+</section>
+
+<section id="projets" class="content-section">
+    <div class="home-row-head"><h2>{% t 'home.showcase_title' %}</h2><span>{% t 'home.showcase_latest' %}</span></div>
+    {% if projets %}
+    <div class="home-row">
+        <div class="home-row-track">
+            {% for projet in projets %}{% carte_projet projet 160 %}{% endfor %}
+        </div>
+        <div class="home-row-fade"><a href="{% url 'contenus:projets' %}" class="btn-primary-glow">{% t 'home.voir_tout' %} <i class="fas fa-arrow-right" style="margin-left:.5rem"></i></a></div>
+    </div>
+    {% else %}
+        <p style="color: var(--color-text-secondary);">{% t 'home.projects_empty' %}</p>
+    {% endif %}
+</section>
+
+{% endblock %}

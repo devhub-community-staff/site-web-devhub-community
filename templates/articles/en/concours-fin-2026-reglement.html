@@ -1,0 +1,322 @@
+{% extends "articles/base.html" %}
+{% block article %}
+<style>
+.cc { overflow-x: hidden; }
+.cc-hero { position: relative; text-align: center; padding: 72px 24px 64px; overflow: hidden; }
+.cc-hero::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(88, 166, 255, .18) 0%, transparent 70%);
+}
+.cc-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(88, 166, 255, .12); border: 1px solid rgba(88, 166, 255, .35); color: var(--color-accent);
+    padding: 5px 16px; border-radius: 999px; font-size: .78rem; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1.6rem;
+}
+.cc-hero h1 {
+    font-size: clamp(2rem, 5.4vw, 3.2rem); font-weight: 900; line-height: 1.12;
+    background: linear-gradient(135deg, var(--color-text) 20%, #58A6FF 70%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    max-width: 860px; margin: 0 auto 1.3rem;
+}
+.cc-lead { font-size: 1.08rem; color: var(--color-text-secondary); line-height: 1.75; max-width: 660px; margin: 0 auto 2rem; }
+.cc-pills { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.cc-pills span {
+    background: var(--color-glass-bg); border: 1px solid var(--color-glass-border); border-radius: 8px;
+    padding: 8px 16px; font-size: .85rem; color: var(--color-text-secondary); display: flex; align-items: center; gap: 7px;
+}
+.cc-pills span i { color: var(--color-accent); }
+.cc-section { max-width: 860px; margin: 0 auto; padding: 40px 24px; }
+.cc-section h2 {
+    font-size: clamp(1.45rem, 3.4vw, 2rem); font-weight: 800; color: var(--color-card-title);
+    margin-bottom: 1.1rem; display: flex; align-items: center; gap: 12px;
+}
+.cc-section h2 i { color: var(--color-accent); font-size: .85em; }
+.cc-section h3 { font-size: 1.08rem; font-weight: 700; color: var(--color-card-title); margin: 1.8rem 0 .6rem; }
+.cc-section p, .cc-section li { color: var(--color-text-secondary); line-height: 1.8; }
+.cc-section p { margin-bottom: 1rem; }
+.cc-section ul, .cc-section ol { padding-left: 1.3rem; margin-bottom: 1rem; }
+.cc-section li { margin-bottom: .5rem; }
+.cc-section strong { color: var(--color-text); }
+.cc code {
+    background: var(--color-code-bg); border: 1px solid var(--color-border); border-radius: 5px; padding: 2px 6px;
+    font-family: 'Consolas', 'Menlo', monospace; font-size: .88em; color: var(--color-accent);
+}
+.cc-code { background: var(--color-code-bg); border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; margin: 1.4rem 0; }
+.cc-code-head {
+    display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--color-border);
+    font-size: .8rem; color: var(--color-text-secondary); font-family: 'Consolas', 'Menlo', monospace;
+}
+.cc-code-head i { color: var(--color-accent); }
+.cc-code pre {
+    margin: 0; padding: 18px; overflow-x: auto; font-family: 'Consolas', 'Menlo', monospace; font-size: .84rem;
+    line-height: 1.65; color: var(--color-text); white-space: pre; tab-size: 4;
+}
+.cc-code pre .c { color: var(--color-text-secondary); font-style: italic; }
+.cc-code pre .s { color: #7EE787; }
+.cc-note {
+    background: var(--color-glass-bg); border: 1px solid var(--color-glass-border); border-left: 3px solid var(--color-accent);
+    border-radius: 10px; padding: 16px 20px; color: var(--color-text-secondary); line-height: 1.75; margin: 1.4rem 0;
+}
+.cc-note strong { color: var(--color-text); }
+.cc-note i { color: var(--color-accent); margin-right: 8px; }
+.cc-table-wrap { overflow-x: auto; margin: 1.4rem 0; }
+.cc-table {
+    width: 100%; border-collapse: collapse; min-width: 520px; background: var(--color-glass-bg);
+    border: 1px solid var(--color-glass-border); border-radius: 12px; overflow: hidden;
+}
+.cc-table th, .cc-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--color-border); font-size: .92rem; }
+.cc-table th { color: var(--color-card-title); font-weight: 700; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
+.cc-table td { color: var(--color-text-secondary); }
+.cc-table tr:last-child td { border-bottom: none; }
+.cc-etapes { list-style: none; counter-reset: etape; padding-left: 0 !important; display: grid; gap: 1rem; }
+.cc-etapes li { counter-increment: etape; display: grid; grid-template-columns: 2.2rem 1fr; gap: .9rem; align-items: start; }
+.cc-etapes li::before {
+    content: counter(etape); width: 2.2rem; height: 2.2rem; display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; background: rgba(88, 166, 255, .14); color: var(--color-accent); font-weight: 800;
+}
+.cc-final { text-align: center; padding: 48px 24px 72px; }
+.cc-final p { color: var(--color-text-secondary); margin-bottom: 1.4rem; }
+.cc-boutons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.cc-btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: .75rem 1.4rem; border-radius: 8px; font-weight: 700;
+    text-decoration: none; border: 1px solid var(--color-border); color: var(--color-text);
+}
+.cc-btn.primaire { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+.cc-btn:hover { border-color: var(--color-glass-hover-border); }
+</style>
+
+<article class="cc">
+
+    <section class="cc-hero">
+        <div class="cc-kicker"><i class="fas fa-trophy"></i> Contest · end of 2026</div>
+        <h1>DevHub Contest: Rules and Scoring Criteria</h1>
+        <p class="cc-lead">
+            Until January 1st, build the project of your choice. The goal isn't the biggest project, but the
+            best-built one: a small, clean, well-thought-out and well-tested project will beat a big hacked-together one.
+        </p>
+        <div class="cc-pills">
+            <span><i class="fas fa-code"></i> Free theme and language</span>
+            <span><i class="fas fa-user"></i> Solo project</span>
+            <span><i class="fas fa-calendar-check"></i> Deadline: January 1, 2027</span>
+            <span><i class="fas fa-gift"></i> Two prizes to choose from</span>
+        </div>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-lightbulb"></i> The idea</h2>
+        <p>
+            A game, a tool, a simulation, a website, a bot, an app: the theme is free and so is the language. The only
+            real constraint is that the project is <strong>yours</strong> and that you can <strong>explain it</strong>.
+        </p>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-calendar-days"></i> Schedule</h2>
+        <div class="cc-table-wrap">
+            <table class="cc-table">
+                <thead><tr><th>Step</th><th>Date</th></tr></thead>
+                <tbody>
+                    <tr><td>Launch</td><td>right now</td></tr>
+                    <tr><td>Deadline</td><td><strong>January 1, 2027 at 00:00</strong> (Paris time)</td></tr>
+                    <tr><td>Analysis tool revealed</td><td>January 1</td></tr>
+                    <tr><td>Community vote on UI</td><td>January 1 to 8</td></tr>
+                    <tr><td>Results</td><td>mid-January, between the 11th and the 16th (exact date confirmed later)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="cc-note">
+            <i class="fas fa-clock"></i>
+            What is graded is <strong>the last commit pushed before the deadline</strong>, not anything after it.
+        </div>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-users"></i> Who can take part</h2>
+        <ul>
+            <li>Any DevHub member. Not a member yet? <a href="https://discord.gg/dZsnP4XQd8" rel="noopener">Join the server</a>.</li>
+            <li><strong>Solo</strong> projects. Occasional help is fine, but most of the code must be yours.</li>
+            <li>One project per participant.</li>
+            <li>Staff members do not take part.</li>
+            <li>A project started before the contest is accepted, even encouraged: we prefer finished projects.</li>
+        </ul>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-box-open"></i> What to submit</h2>
+        <ul>
+            <li>A <strong>Git repository</strong> (GitHub or GitLab), accessible to the jury. It doesn't have to be public, but a public repository earns the open source bonus.</li>
+            <li>A <strong>README</strong> saying what the project does, how to install it and how to run it.</li>
+            <li><strong>Three screenshots and a short demo video</strong> (30 to 60 seconds). The community will vote on the UI based on these: most voters won't install every project.</li>
+            <li>The completed <strong>registration form</strong>: a ticket opened on Discord.</li>
+        </ul>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-list-check"></i> The scoring grid</h2>
+        <div class="cc-table-wrap">
+            <table class="cc-table">
+                <thead><tr><th>Criterion</th><th>Weight</th></tr></thead>
+                <tbody>
+                    <tr><td>Code quality</td><td>30</td></tr>
+                    <tr><td>Algorithms / math</td><td>25</td></tr>
+                    <tr><td>UI / Design</td><td>20</td></tr>
+                    <tr><td>Robustness and tests</td><td>10</td></tr>
+                    <tr><td>Git repository management</td><td>5</td></tr>
+                    <tr><td>Originality</td><td>5</td></tr>
+                    <tr><td>Documentation</td><td>5</td></tr>
+                    <tr><td><strong>Total</strong></td><td><strong>100</strong></td></tr>
+                    <tr><td>Open source bonus</td><td>+2</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>The final score is out of 100, plus up to 2 bonus points: <strong>102 at most</strong>.</p>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-broom"></i> Code quality · 30 points</h2>
+        <p>
+            We measure readability and maintainability: function complexity, length, duplication, dead code
+            and respect for the language's conventions.
+        </p>
+        <p>
+            This score comes from an <strong>automatic static analysis tool</strong>, the same for every
+            project. Its name will be revealed on January 1st. It stays hidden until then so that you write good code,
+            not code that passes a tool. What it checks is no secret: it's the list below.
+        </p>
+        <p>
+            Two cases fall outside the automatic process: a project too short for the tool to score reliably, and a
+            language the tool doesn't support. In those cases, the staff adjusts the score, and every adjustment
+            is explained publicly with the results. The exact rule will be announced before the deadline.
+        </p>
+        <h3>What costs points</h3>
+        <ul>
+            <li><strong>dead code</strong>: functions never called, unused variables, whole blocks commented out "just in case";</li>
+            <li><strong>functions that are too long or too complex</strong>. Cyclomatic complexity counts the number of possible paths through a function: each <code>if</code>, <code>elif</code>, <code>for</code>, <code>while</code>, <code>and</code>, <code>or</code> or <code>except</code> adds one. Above 10, the function is hard to read and test: split it up;</li>
+            <li><strong>nested conditions and loops</strong> over several levels, when an early return or a separate function would do;</li>
+            <li><strong>duplication</strong>: the same block copy-pasted in three places instead of one function;</li>
+            <li><strong>names that say nothing</strong> (<code>data2</code>, <code>temp</code>, <code>x1</code>) and endless lines.</li>
+        </ul>
+        <div class="cc-note">
+            <i class="fas fa-robot"></i>
+            <strong>About AI.</strong> It isn't forbidden. Nobody can prove that code was generated, and we won't pretend
+            otherwise. We grade what can be seen: generated code that hasn't been reviewed almost always leaves the same
+            traces (dead code, huge functions, duplication, comments that paraphrase the code). Those traces are what
+            costs points, whatever tool produced them. The jury may also ask you to explain a part of your code.
+        </div>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-diagram-project"></i> Algorithms and mathematical logic · 25 points</h2>
+        <p>We look at whether there is real logic behind the project, and whether it is well built.</p>
+        <h3>What earns points</h3>
+        <ul>
+            <li>real business or scientific logic: simulation, procedural generation, pathfinding, physics, rule engine, data processing, compression, game AI…;</li>
+            <li>data structures chosen for a reason: a dictionary or a set for fast lookup, a queue for breadth-first search, a heap for a priority queue;</li>
+            <li>awareness of complexity: knowing why a loop inside a loop over 10,000 items is a problem, and avoiding it.</li>
+        </ul>
+        <p>What earns little: algorithms that only serve animations or visual effects.</p>
+        <div class="cc-note">
+            <i class="fas fa-circle-info"></i>
+            <strong>A tip:</strong> if your project contains an interesting algorithm, explain it in a few lines in the
+            README. The jury can't reward what it can't see.
+        </div>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-palette"></i> UI / Design · 20 points</h2>
+        <p>
+            We look at visual quality, consistency (colors, typography, spacing, components) and ergonomics: can
+            someone figure out how to use the project without a manual?
+        </p>
+        <p>This score is split in two: <strong>10 points from the jury</strong> and <strong>10 points from the vote of DevHub members</strong>, based on the screenshots and the demo video.</p>
+        <h3>How the vote works</h3>
+        <ul>
+            <li>The conditions to be a voter (seniority, level) will be specified before the vote opens.</li>
+            <li>Each voter rates the projects <strong>from 1 to 5</strong>. They don't pick a single favorite.</li>
+            <li>Participants can vote, but not for their own project.</li>
+            <li>Projects are shown in random order, different for each voter.</li>
+            <li>Results stay hidden until the vote ends.</li>
+            <li>A project must receive enough votes for its average to count fully: two ratings of 5 don't beat thirty ratings of 4.6.</li>
+        </ul>
+        <p>
+            For a project without a graphical interface (command-line tool, API, bot), we grade the quality of the
+            interface that exists: clear messages, help, readable output, understandable errors.
+        </p>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-shield-halved"></i> Robustness and tests · 10 points</h2>
+        <ul>
+            <li>The project runs by following the README and doesn't crash in normal use.</li>
+            <li>It handles errors and edge cases: empty or invalid input, missing file, network down, extreme values.</li>
+            <li>It includes <strong>automated tests</strong> that run with a single command (for example <code>pytest</code>, <code>npm test</code>). A few useful tests are worth more than fifty tests that verify nothing.</li>
+        </ul>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fab fa-git-alt"></i> Git repository management · 5 points</h2>
+        <ul>
+            <li>Commit messages that say what changes ("Add collision between enemies", not "fix" or "update").</li>
+            <li>A readable history, with regular commits rather than one giant commit the day before the deadline.</li>
+            <li>Branches used where they make sense.</li>
+            <li>A clean <code>.gitignore</code>: no virtual environment, <code>node_modules</code>, build files or editor files in the repository.</li>
+            <li><strong>No committed secrets</strong>: a token, a password or a <code>.env</code> file in the history costs points, even if it was deleted afterwards (it stays in the history).</li>
+        </ul>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-wand-magic-sparkles"></i> Originality · 5 points</h2>
+        <p>
+            The uniqueness of the idea and of how it's handled. Yet another to-do list can be original if it approaches
+            the problem from an unexpected angle; a Snake clone isn't if it's identical to all the others.
+        </p>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-book"></i> Documentation · 5 points</h2>
+        <ul>
+            <li>A <strong>complete README</strong>: what the project does, screenshots, installation, how to run it, technologies used.</li>
+            <li>A <code>CONTRIBUTING.md</code> explaining how someone else could contribute.</li>
+            <li>Useful comments, which explain <em>why</em> the code does something, not <em>what it does</em>. <code># increment i</code> is useless. <code># start from the end so we can delete while iterating</code> is useful.</li>
+        </ul>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-lock-open"></i> Open source bonus · +2 points</h2>
+        <p>
+            The repository is <strong>public at grading time</strong> and includes a <strong>license file</strong>
+            (MIT, GPL, Apache…). A public repository without a license isn't open source in the legal sense and doesn't earn the bonus.
+        </p>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-scale-balanced"></i> Ties and appeals</h2>
+        <ul>
+            <li>In case of a tie, the participants involved answer tie-breaker questions about their project.</li>
+            <li>An appeal about a score is made <strong>by ticket within 3 days</strong> of the results. The score breakdown for each criterion is provided to any participant who asks.</li>
+        </ul>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-gift"></i> The prize</h2>
+        <p>The winner chooses <strong>two prizes</strong>:</p>
+        <ul>
+            <li>a mug or a mouse pad in DevHub colors with their profile picture;</li>
+            <li>a subscription to the code analysis tool or a domain name.</li>
+        </ul>
+        <p>
+            They also receive the "end of 2026 contest winner" role. Custom prizes may reward a project that excels
+            on one particular criterion.
+        </p>
+    </section>
+
+    <section class="cc-final">
+        <p>A project of your own, well built, before January 1st: all that's left is to sign up.</p>
+        <div class="cc-boutons">
+            <a class="cc-btn primaire" href="https://discord.gg/dZsnP4XQd8" rel="noopener"><i class="fab fa-discord"></i> Join the Discord</a>
+        </div>
+    </section>
+
+</article>
+{% endblock %}

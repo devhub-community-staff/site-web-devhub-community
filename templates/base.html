@@ -1,0 +1,249 @@
+{% load static seo %}{# Gabarit commun à toutes les pages (ancien includes/header.php + footer.php) #}
+{# Variables attendues des vues : page_title, page_description (facultatif), page_robots (facultatif), #}
+{# canonical_url (facultatif), has_en=False si la page n'existe pas en anglais, page_untranslated=True si FR seulement. #}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <script>
+    (function() {
+        var saved = localStorage.getItem('devhub_theme');
+        var theme = saved ? saved : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+    })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% if page_title %}{% t 'site.title_suffix' as suffixe %}<title>{{ page_title }}{{ suffixe }}</title>{% else %}<title>{% t 'site.title_default' %}</title>{% endif %}
+    {% if not page_description %}{% t 'site.description_default' as page_description %}{% endif %}
+    <meta name="description" content="{{ page_description }}">
+    {% if page_robots %}<meta name="robots" content="{{ page_robots }}">{% endif %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    {% if has_en and not page_untranslated %}{# Versions linguistiques : x-default = le français, langue d'origine du site #}
+    <link rel="alternate" hreflang="fr" href="{% if lang == 'fr' %}{{ canonical_url }}{% else %}{{ site_url }}{{ alt_url }}{% endif %}">
+    <link rel="alternate" hreflang="en" href="{% if lang == 'en' %}{{ canonical_url }}{% else %}{{ site_url }}{{ alt_url }}{% endif %}">
+    <link rel="alternate" hreflang="x-default" href="{% if lang == 'fr' %}{{ canonical_url }}{% else %}{{ site_url }}{{ alt_url }}{% endif %}">
+    {% endif %}
+    <link rel="icon" href="{% static 'assets/favicon.png' %}" type="image/png" sizes="48x48">
+    <link rel="shortcut icon" href="{% static 'assets/favicon.ico' %}">
+    <link rel="apple-touch-icon" href="{% static 'assets/favicon.png' %}">
+    <link rel="manifest" href="/site.webmanifest">
+
+    {# CSS inliné : élimine la requête réseau bloquante #}
+    <style>{% include_static 'css/style.css' %}</style>
+
+    {# Preconnect : Font Awesome, Google Fonts, widget Discord #}
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://discord.com">
+    <link rel="preconnect" href="https://cdn.discordapp.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap"></noscript>
+
+    {# Font Awesome (solid + brands seulement), non bloquant #}
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/fontawesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/solid.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/brands.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/fontawesome.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/solid.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/brands.min.css">
+    </noscript>
+    {# font-display: swap pour Font Awesome, placé APRÈS les <link> FA pour gagner la cascade #}
+    <style>
+        @font-face { font-family: 'Font Awesome 6 Free'; font-style: normal; font-weight: 900; font-display: swap;
+            src: url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2') format('woff2'); }
+        @font-face { font-family: 'Font Awesome 6 Brands'; font-style: normal; font-weight: 400; font-display: swap;
+            src: url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-brands-400.woff2') format('woff2'); }
+    </style>
+
+    {# Open Graph / Twitter #}
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ page_title|default:'DevHub Community' }}">
+    <meta property="og:description" content="{{ page_description }}">
+    <meta property="og:image" content="{{ site_url }}/static/assets/logo.webp">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:locale" content="{% if lang == 'en' %}en_US{% else %}fr_FR{% endif %}">
+    {% if has_en and not page_untranslated %}<meta property="og:locale:alternate" content="{% if lang == 'en' %}fr_FR{% else %}en_US{% endif %}">{% endif %}
+    <meta name="theme-color" content="#58A6FF">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ page_title|default:'DevHub Community' }}">
+    <meta name="twitter:description" content="{{ page_description }}">
+    <meta name="twitter:image" content="{{ site_url }}/static/assets/logo.webp">
+
+    <script type="application/ld+json">{% ld_site page_title canonical_url %}</script>
+{% block head %}{% endblock %}
+</head>
+<body>
+
+    <div class="aurora-background">
+        <div class="aurora-shape shape1"></div>
+        <div class="aurora-shape shape2"></div>
+        <div class="aurora-shape shape3"></div>
+    </div>
+
+    <div class="site-container">
+        {# Bandeau : propose l'autre langue au visiteur dont le navigateur est dans cette langue (1 fois, puis cookie) #}
+        {% if offer_alt and has_en and not page_untranslated %}
+        <div class="lang-banner" id="langBanner" role="status">
+            <span>{% t 'banner.text' %}</span>
+            <a href="{{ alt_url }}" hreflang="{{ other_lang }}" lang="{{ other_lang }}" data-setlang="{{ other_lang }}">{% t 'banner.link' %} →</a>
+            <button type="button" id="langBannerClose" aria-label="{% t 'banner.close' %}">&times;</button>
+        </div>
+        {% endif %}
+
+        {% with page=request.resolver_match.url_name %}
+        <header class="main-header-glass">
+            <div class="header-content">
+                <a href="{% url 'core:accueil' %}" class="logo">
+                    <img src="{% static 'assets/logo-header.webp' %}" alt="Logo" width="48" height="48" style="height: 24px; width: 24px; margin-right: 10px; vertical-align: middle;" fetchpriority="high">
+                    DevHub
+                </a>
+                <nav class="main-nav">
+                    <a href="{% url 'articles:liste' %}" class="{% if page == 'liste' %}active{% endif %}">{% t 'nav.articles' %}</a>
+                    <a href="{% url 'shop:shop' %}" class="{% if page == 'shop' %}active{% endif %}">{% t 'nav.shop' %}</a>
+                    <a href="{% url 'recrutement:recrutement' %}" class="{% if page == 'recrutement' %}active{% endif %}">{% t 'nav.recrutement' %}</a>
+                    <a href="{% url 'contact:formulaire' %}" class="{% if page == 'formulaire' %}active{% endif %}">{% t 'nav.contact' %}</a>
+                    <a href="{% url 'xp:dashboard' %}" class="{% if page == 'dashboard' %}active{% endif %}">{% t 'nav.dashboard' %}</a>
+                    <a href="{% url 'xp:moi' %}" class="nav-moi {% if page == 'moi' %}active{% endif %}" rel="nofollow">
+                        {% if devhub_user and devhub_user.avatar %}<img src="{{ devhub_user.avatar }}" alt="" width="22" height="22" referrerpolicy="no-referrer">{% else %}<i class="fas fa-user-astronaut"></i>{% endif %}
+                        {% if devhub_user %}{{ devhub_user.username|tronque:14 }}{% else %}{% t 'nav.moi' %}{% endif %}
+                    </a>
+                    {% if devhub_is_staff %}
+                    <a href="{% url 'paneladmin:apercu' %}" class="nav-stats {% if request.resolver_match.app_name == 'paneladmin' %}active{% endif %}">{% t 'nav.stats' %}</a>
+                    {% endif %}
+                </nav>
+                <div class="header-actions">
+                    {% if has_en and not page_untranslated %}
+                    <a href="{{ alt_url }}" class="lang-switch" hreflang="{{ other_lang }}" lang="{{ other_lang }}" title="{% t 'header.lang_switch_title' %}" data-setlang="{{ other_lang }}">{% t 'header.lang_switch_label' %}</a>
+                    {% endif %}
+                    <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="{% t 'header.theme_toggle_aria' %}" title="{% t 'header.theme_toggle_title' %}">
+                        <span class="theme-icon-dark"><i class="fas fa-moon"></i></span>
+                        <span class="theme-icon-light"><i class="fas fa-sun"></i></span>
+                    </button>
+                    <a href="{{ discord_invite }}" target="_blank" rel="noopener noreferrer" class="btn-primary-glow" aria-label="{% t 'header.join_aria' %}">
+                        <svg viewBox="0 0 71 55" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M60.1 4.9A58.5 58.5 0 0 0 45.5.8a40 40 0 0 0-1.8 3.7 54.1 54.1 0 0 0-16.3 0A38.5 38.5 0 0 0 25.5.8 58.4 58.4 0 0 0 10.9 5C1.6 18.8-.9 32.2.3 45.5a58.9 58.9 0 0 0 17.9 9 44 44 0 0 0 3.8-6.2 38.3 38.3 0 0 1-6-2.9l1.4-1.1a42 42 0 0 0 36.1 0l1.5 1.1a38 38 0 0 1-6 2.9 44 44 0 0 0 3.8 6.2 58.7 58.7 0 0 0 17.9-9c1.5-15.4-2.6-28.7-10.6-40.6ZM23.7 37.6c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.5 0 6.4 3.2 6.3 7.2 0 4-2.8 7.2-6.3 7.2Zm23.6 0c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2c3.5 0 6.3 3.2 6.3 7.2s-2.8 7.2-6.3 7.2Z"/></svg>
+                        <span>{% t 'header.join' %}</span>
+                    </a>
+                    <button class="mobile-menu-toggle" id="menuToggle" aria-label="{% t 'header.menu_open' %}" aria-expanded="false" aria-controls="mobileNav">
+                        <svg viewBox="0 0 448 512" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="mobile-nav-overlay" id="mobileNav" role="dialog" aria-modal="true" aria-label="{% t 'header.menu_aria' %}">
+            <button class="mobile-menu-toggle" style="position: absolute; top: 1.5rem; right: 1.5rem;" id="closeMenu" aria-label="{% t 'header.menu_close' %}">
+                <svg viewBox="0 0 384 512" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg>
+            </button>
+            <a href="{% url 'core:accueil' %}">{% t 'nav.home' %}</a>
+            <a href="{% url 'xp:dashboard' %}">{% t 'nav.dashboard' %}</a>
+            <a href="{% url 'articles:liste' %}">{% t 'nav.articles' %}</a>
+            <a href="{% url 'shop:shop' %}">{% t 'nav.shop' %}</a>
+            <a href="{% url 'recrutement:recrutement' %}">{% t 'nav.recrutement' %}</a>
+            <a href="{% url 'contact:formulaire' %}">{% t 'nav.contact' %}</a>
+            <a href="{% url 'xp:moi' %}" rel="nofollow">{% if devhub_user %}{{ devhub_user.username }}{% else %}{% t 'nav.moi' %}{% endif %}</a>
+            {% if devhub_is_staff %}
+            <a href="{% url 'paneladmin:apercu' %}" class="nav-stats">{% t 'nav.stats' %}</a>
+            {% endif %}
+            <div class="mobile-tools">
+                <button id="themeToggleBtnMobile" class="theme-toggle-btn" aria-label="{% t 'header.theme_toggle_aria' %}">
+                    <span class="theme-icon-dark"><i class="fas fa-moon"></i></span>
+                    <span class="theme-icon-light"><i class="fas fa-sun"></i></span>
+                </button>
+                <span style="font-size: 1.1rem; color: var(--color-text-secondary); font-weight: 500;">{% t 'header.theme_label' %}</span>
+                {% if has_en and not page_untranslated %}
+                <a href="{{ alt_url }}" class="lang-switch" hreflang="{{ other_lang }}" lang="{{ other_lang }}" data-setlang="{{ other_lang }}" style="margin-left: 0.5rem;">{% t 'header.lang_switch_label' %}</a>
+                {% endif %}
+            </div>
+            <a href="{{ discord_invite }}" target="_blank" rel="noopener noreferrer" class="btn-primary-glow" style="margin-top: 1rem;">
+                {% t 'header.join_discord' %}
+            </a>
+        </div>
+        {% endwith %}
+
+        <script>
+    (function() {
+        function setTheme(t) {
+            document.documentElement.setAttribute('data-theme', t);
+            localStorage.setItem('devhub_theme', t);
+        }
+        function toggle() {
+            var curr = document.documentElement.getAttribute('data-theme') || 'dark';
+            setTheme(curr === 'light' ? 'dark' : 'light');
+        }
+        var btn1 = document.getElementById('themeToggleBtn');
+        var btn2 = document.getElementById('themeToggleBtnMobile');
+        if (btn1) btn1.addEventListener('click', toggle);
+        if (btn2) btn2.addEventListener('click', toggle);
+
+        /* Langue : le cookie ne change JAMAIS la page servie (chaque langue a son URL),
+           il mémorise seulement le choix pour ne plus afficher le bandeau. */
+        function setLang(l) {
+            document.cookie = '{{ cookie_langue }}=' + l + '; path=/; max-age=' + (60*60*24*180) + '; samesite=lax; secure';
+        }
+        var links = document.querySelectorAll('[data-setlang]');
+        for (var i = 0; i < links.length; i++) {
+            links[i].addEventListener('click', function() { setLang(this.getAttribute('data-setlang')); });
+        }
+        var banner = document.getElementById('langBanner');
+        var close  = document.getElementById('langBannerClose');
+        if (banner && close) {
+            close.addEventListener('click', function() { setLang('{{ lang }}'); banner.remove(); });
+        }
+    })();
+    </script>
+<main>
+{% block content %}{% endblock %}
+</main>
+        <footer class="main-footer">
+            <div class="footer-content">
+                <span class="footer-logo">DevHub Community</span>
+                <p>&copy; {% now 'Y' %} DevHub Community. {% t 'footer.tagline' %}</p>
+                <div class="footer-links">
+                    <a href="{% url 'core:communaute' %}">{% t 'footer.about' %}</a>
+                    <a href="{% url 'contact:formulaire' %}">{% t 'footer.contact' %}</a>
+                    <a href="{% url 'core:mentions' %}">{% t 'footer.legal' %}</a>
+                    <a href="{{ discord_invite }}" target="_blank" rel="noopener noreferrer">Discord</a>
+                    <span class="footer-mail">
+                        <a href="mailto:contact@devhub-community.fr">contact@devhub-community.fr</a>
+                        <button type="button" class="copy-mail" data-copy="contact@devhub-community.fr"
+                                data-done="{% t 'footer.copied' %}"
+                                aria-label="{% t 'footer.copy_aria' %}" title="{% t 'footer.copy_aria' %}">
+                            <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
+                        <span class="sr-status" role="status"></span>
+                    </span>
+                </div>
+                <div style="margin-top: 15px; font-size: 0.8rem; color: #444;">
+                    {% t 'footer.merged' %} <a href="https://fridaydev.fr/" target="_blank" rel="noopener noreferrer" style="color: #666;">FridayDev</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script src="{% static 'js/main.js' %}" defer></script>
+    {% if messages %}
+    <div style="position: fixed; top: 20px; right: 20px; z-index: 1000; display: flex; flex-direction: column; gap: 10px;">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}" style="
+            padding: 15px 20px;
+            border-radius: 10px;
+            background: {% if message.tags == 'success' %}rgba(63, 185, 80, 0.9){% elif message.tags == 'error' %}rgba(227, 65, 65, 0.9){% else %}rgba(88, 166, 255, 0.9){% endif %};
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            animation: slideIn 0.3s ease-out;
+            {% if message.tags == 'success' %}border-left: 4px solid #3FB950;{% elif message.tags == 'error' %}border-left: 4px solid #E34141;{% else %}border-left: 4px solid #58A6FF;{% endif %}
+        " onload="setTimeout(() => this.style.opacity='0', 5000)">
+            <i class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-triangle{% else %}info-circle{% endif %}" style="margin-right: 10px;"></i>
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    <style>
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    </style>
+    {% endif %}
+{% block scripts %}{% endblock %}
+</body>
+</html>

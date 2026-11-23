@@ -1,0 +1,323 @@
+{% extends "articles/base.html" %}
+{% block article %}
+<style>
+.cc { overflow-x: hidden; }
+.cc-hero { position: relative; text-align: center; padding: 72px 24px 64px; overflow: hidden; }
+.cc-hero::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(88, 166, 255, .18) 0%, transparent 70%);
+}
+.cc-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(88, 166, 255, .12); border: 1px solid rgba(88, 166, 255, .35); color: var(--color-accent);
+    padding: 5px 16px; border-radius: 999px; font-size: .78rem; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1.6rem;
+}
+.cc-hero h1 {
+    font-size: clamp(2rem, 5.4vw, 3.2rem); font-weight: 900; line-height: 1.12;
+    background: linear-gradient(135deg, var(--color-text) 20%, #58A6FF 70%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    max-width: 860px; margin: 0 auto 1.3rem;
+}
+.cc-lead { font-size: 1.08rem; color: var(--color-text-secondary); line-height: 1.75; max-width: 660px; margin: 0 auto 2rem; }
+.cc-pills { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.cc-pills span {
+    background: var(--color-glass-bg); border: 1px solid var(--color-glass-border); border-radius: 8px;
+    padding: 8px 16px; font-size: .85rem; color: var(--color-text-secondary); display: flex; align-items: center; gap: 7px;
+}
+.cc-pills span i { color: var(--color-accent); }
+.cc-section { max-width: 860px; margin: 0 auto; padding: 40px 24px; }
+.cc-section h2 {
+    font-size: clamp(1.45rem, 3.4vw, 2rem); font-weight: 800; color: var(--color-card-title);
+    margin-bottom: 1.1rem; display: flex; align-items: center; gap: 12px;
+}
+.cc-section h2 i { color: var(--color-accent); font-size: .85em; }
+.cc-section h3 { font-size: 1.08rem; font-weight: 700; color: var(--color-card-title); margin: 1.8rem 0 .6rem; }
+.cc-section p, .cc-section li { color: var(--color-text-secondary); line-height: 1.8; }
+.cc-section p { margin-bottom: 1rem; }
+.cc-section ul, .cc-section ol { padding-left: 1.3rem; margin-bottom: 1rem; }
+.cc-section li { margin-bottom: .5rem; }
+.cc-section strong { color: var(--color-text); }
+.cc code {
+    background: var(--color-code-bg); border: 1px solid var(--color-border); border-radius: 5px; padding: 2px 6px;
+    font-family: 'Consolas', 'Menlo', monospace; font-size: .88em; color: var(--color-accent);
+}
+.cc-code { background: var(--color-code-bg); border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; margin: 1.4rem 0; }
+.cc-code-head {
+    display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--color-border);
+    font-size: .8rem; color: var(--color-text-secondary); font-family: 'Consolas', 'Menlo', monospace;
+}
+.cc-code-head i { color: var(--color-accent); }
+.cc-code pre {
+    margin: 0; padding: 18px; overflow-x: auto; font-family: 'Consolas', 'Menlo', monospace; font-size: .84rem;
+    line-height: 1.65; color: var(--color-text); white-space: pre; tab-size: 4;
+}
+.cc-code pre .c { color: var(--color-text-secondary); font-style: italic; }
+.cc-code pre .s { color: #7EE787; }
+.cc-note {
+    background: var(--color-glass-bg); border: 1px solid var(--color-glass-border); border-left: 3px solid var(--color-accent);
+    border-radius: 10px; padding: 16px 20px; color: var(--color-text-secondary); line-height: 1.75; margin: 1.4rem 0;
+}
+.cc-note strong { color: var(--color-text); }
+.cc-note i { color: var(--color-accent); margin-right: 8px; }
+.cc-table-wrap { overflow-x: auto; margin: 1.4rem 0; }
+.cc-table {
+    width: 100%; border-collapse: collapse; min-width: 520px; background: var(--color-glass-bg);
+    border: 1px solid var(--color-glass-border); border-radius: 12px; overflow: hidden;
+}
+.cc-table th, .cc-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--color-border); font-size: .92rem; }
+.cc-table th { color: var(--color-card-title); font-weight: 700; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
+.cc-table td { color: var(--color-text-secondary); }
+.cc-table tr:last-child td { border-bottom: none; }
+.cc-etapes { list-style: none; counter-reset: etape; padding-left: 0 !important; display: grid; gap: 1rem; }
+.cc-etapes li { counter-increment: etape; display: grid; grid-template-columns: 2.2rem 1fr; gap: .9rem; align-items: start; }
+.cc-etapes li::before {
+    content: counter(etape); width: 2.2rem; height: 2.2rem; display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; background: rgba(88, 166, 255, .14); color: var(--color-accent); font-weight: 800;
+}
+.cc-final { text-align: center; padding: 48px 24px 72px; }
+.cc-final p { color: var(--color-text-secondary); margin-bottom: 1.4rem; }
+.cc-boutons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.cc-btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: .75rem 1.4rem; border-radius: 8px; font-weight: 700;
+    text-decoration: none; border: 1px solid var(--color-border); color: var(--color-text);
+}
+.cc-btn.primaire { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+.cc-btn:hover { border-color: var(--color-glass-hover-border); }
+</style>
+
+<article class="cc">
+
+    <section class="cc-hero">
+        <div class="cc-kicker"><i class="fas fa-trophy"></i> Concours · fin 2026</div>
+        <h1>Concours DevHub : règlement et critères de notation</h1>
+        <p class="cc-lead">
+            Jusqu'au 1er janvier, code le projet de ton choix. Le but n'est pas d'avoir le projet le plus gros,
+            mais le mieux construit : un petit projet propre, bien pensé et bien testé battra un gros projet bricolé.
+        </p>
+        <div class="cc-pills">
+            <span><i class="fas fa-code"></i> Thème et langage libres</span>
+            <span><i class="fas fa-user"></i> Projet en solo</span>
+            <span><i class="fas fa-calendar-check"></i> Rendu le 1er janvier 2027</span>
+            <span><i class="fas fa-gift"></i> Deux lots au choix</span>
+        </div>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-lightbulb"></i> Le principe</h2>
+        <p>
+            Jeu, outil, simulation, site, bot, application : le thème est libre et le langage aussi. La seule vraie
+            contrainte, c'est que le projet soit <strong>le tien</strong> et que tu puisses <strong>l'expliquer</strong>.
+        </p>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-calendar-days"></i> Calendrier</h2>
+        <div class="cc-table-wrap">
+            <table class="cc-table">
+                <thead><tr><th>Étape</th><th>Date</th></tr></thead>
+                <tbody>
+                    <tr><td>Lancement</td><td>dès maintenant</td></tr>
+                    <tr><td>Rendu</td><td><strong>1er janvier 2027 à 00:00</strong> (heure de Paris)</td></tr>
+                    <tr><td>Révélation de l'outil d'analyse</td><td>1er janvier</td></tr>
+                    <tr><td>Vote de la communauté sur l'UI</td><td>du 1er au 8 janvier</td></tr>
+                    <tr><td>Résultats</td><td>mi-janvier, entre le 11 et le 16 (date confirmée plus tard)</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="cc-note">
+            <i class="fas fa-clock"></i>
+            C'est <strong>le dernier commit poussé avant l'heure du rendu</strong> qui est noté, pas la suite.
+        </div>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-users"></i> Qui peut participer</h2>
+        <ul>
+            <li>Tout membre de DevHub. Pas encore membre ? <a href="https://discord.gg/dZsnP4XQd8" rel="noopener">Rejoins le serveur</a>.</li>
+            <li>Projets <strong>en solo</strong>. Une aide ponctuelle est acceptée, mais l'essentiel du code doit être le tien.</li>
+            <li>Un seul projet par participant.</li>
+            <li>Les membres du staff ne participent pas.</li>
+            <li>Un projet commencé avant le concours est accepté, et même encouragé : on préfère des projets aboutis.</li>
+        </ul>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-box-open"></i> Ce qu'il faut rendre</h2>
+        <ul>
+            <li>Un <strong>dépôt Git</strong> (GitHub ou GitLab), accessible au jury. Il n'est pas obligé d'être public, mais un dépôt public rapporte le bonus open source.</li>
+            <li>Un <strong>README</strong> qui dit ce que fait le projet, comment l'installer et comment le lancer.</li>
+            <li><strong>Trois captures d'écran et une courte vidéo de démonstration</strong> (30 à 60 secondes). C'est sur ces éléments que la communauté votera pour l'UI : la plupart des votants n'installeront pas chaque projet.</li>
+            <li>Le <strong>formulaire d'inscription</strong> rempli : un ticket ouvert sur le Discord.</li>
+        </ul>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-list-check"></i> La grille</h2>
+        <div class="cc-table-wrap">
+            <table class="cc-table">
+                <thead><tr><th>Critère</th><th>Poids</th></tr></thead>
+                <tbody>
+                    <tr><td>Qualité du code</td><td>30</td></tr>
+                    <tr><td>Algorithmique / maths</td><td>25</td></tr>
+                    <tr><td>UI / Design</td><td>20</td></tr>
+                    <tr><td>Robustesse et tests</td><td>10</td></tr>
+                    <tr><td>Gestion du dépôt Git</td><td>5</td></tr>
+                    <tr><td>Originalité</td><td>5</td></tr>
+                    <tr><td>Documentation</td><td>5</td></tr>
+                    <tr><td><strong>Total</strong></td><td><strong>100</strong></td></tr>
+                    <tr><td>Bonus open source</td><td>+2</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>La note finale est sur 100, plus 2 points de bonus possibles : <strong>102 au maximum</strong>.</p>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-broom"></i> Qualité du code · 30 points</h2>
+        <p>
+            On mesure la lisibilité et la maintenabilité : complexité des fonctions, longueur, duplication, code mort
+            et respect des conventions du langage.
+        </p>
+        <p>
+            Cette note est donnée par un <strong>outil d'analyse statique automatique</strong>, le même pour tous les
+            projets. Son nom sera révélé le 1er janvier. Il reste caché jusque-là pour que tu écrives du bon code,
+            pas du code qui passe un outil. Ce qu'il vérifie n'est pas secret : c'est la liste ci-dessous.
+        </p>
+        <p>
+            Deux cas sortent de l'automatique : un projet trop court pour que l'outil le note de façon fiable, et un
+            langage que l'outil ne prend pas en charge. Dans ces cas, le staff ajuste la note, et chaque ajustement
+            est expliqué publiquement lors des résultats. La règle précise sera communiquée avant le rendu.
+        </p>
+        <h3>Ce qui fait perdre des points</h3>
+        <ul>
+            <li><strong>le code mort</strong> : fonctions jamais appelées, variables inutilisées, blocs entiers commentés « au cas où » ;</li>
+            <li><strong>les fonctions trop longues ou trop complexes</strong>. La complexité cyclomatique compte le nombre de chemins possibles dans une fonction : chaque <code>if</code>, <code>elif</code>, <code>for</code>, <code>while</code>, <code>and</code>, <code>or</code> ou <code>except</code> en ajoute un. Au-delà de 10, la fonction est difficile à lire et à tester : il faut la découper ;</li>
+            <li><strong>les conditions et boucles imbriquées</strong> sur plusieurs niveaux, quand un retour anticipé ou une fonction séparée suffiraient ;</li>
+            <li><strong>la duplication</strong> : le même bloc copié-collé à trois endroits au lieu d'une fonction ;</li>
+            <li><strong>les noms qui ne disent rien</strong> (<code>data2</code>, <code>temp</code>, <code>x1</code>) et les lignes interminables.</li>
+        </ul>
+        <div class="cc-note">
+            <i class="fas fa-robot"></i>
+            <strong>À propos de l'IA.</strong> Elle n'est pas interdite. Personne ne peut prouver qu'un code a été
+            généré, et on ne va pas faire semblant de le savoir. On note ce qui se voit : le code généré sans relecture
+            laisse presque toujours les mêmes traces (code mort, fonctions énormes, duplication, commentaires qui
+            paraphrasent le code). Ce sont ces traces qui coûtent cher, quel que soit l'outil qui les a produites.
+            Le jury pourra aussi te demander d'expliquer un passage de ton code.
+        </div>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-diagram-project"></i> Algorithmique et logique mathématique · 25 points</h2>
+        <p>On regarde s'il y a une vraie logique derrière le projet, et si elle est bien construite.</p>
+        <h3>Ce qui rapporte</h3>
+        <ul>
+            <li>de la logique métier ou scientifique réelle : simulation, génération procédurale, pathfinding, physique, moteur de règles, traitement de données, compression, IA de jeu… ;</li>
+            <li>des structures de données choisies pour une raison : un dictionnaire ou un ensemble pour chercher vite, une file pour un parcours en largeur, un tas pour une file de priorité ;</li>
+            <li>la conscience de la complexité : savoir pourquoi une boucle dans une boucle sur 10 000 éléments pose problème, et l'éviter.</li>
+        </ul>
+        <p>Ce qui rapporte peu : les algorithmes qui ne servent qu'à des animations ou des effets visuels.</p>
+        <div class="cc-note">
+            <i class="fas fa-circle-info"></i>
+            <strong>Un conseil :</strong> si ton projet contient un algorithme intéressant, explique-le en quelques
+            lignes dans le README. Le jury ne peut pas récompenser ce qu'il ne voit pas.
+        </div>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-palette"></i> UI / Design · 20 points</h2>
+        <p>
+            On regarde la qualité visuelle, la cohérence (couleurs, typographie, espacements, composants) et
+            l'ergonomie : est-ce qu'on comprend comment se servir du projet sans mode d'emploi ?
+        </p>
+        <p>Cette note est partagée en deux : <strong>10 points par le jury</strong> et <strong>10 points par le vote des membres</strong> de DevHub, sur les captures et la vidéo de démonstration.</p>
+        <h3>Modalités du vote</h3>
+        <ul>
+            <li>Les conditions pour être votant (ancienneté, niveau) seront précisées avant l'ouverture du vote.</li>
+            <li>Chaque votant note les projets <strong>de 1 à 5</strong>. Il ne choisit pas un favori unique.</li>
+            <li>Les participants peuvent voter, mais pas pour leur propre projet.</li>
+            <li>Les projets sont présentés dans un ordre aléatoire, différent pour chaque votant.</li>
+            <li>Les résultats restent cachés jusqu'à la fin du vote.</li>
+            <li>Un projet doit recevoir un nombre suffisant de votes pour que sa moyenne compte pleinement : deux notes de 5 ne battent pas trente notes de 4,6.</li>
+        </ul>
+        <p>
+            Pour un projet sans interface graphique (outil en ligne de commande, API, bot), on note la qualité de
+            l'interface qui existe : messages clairs, aide, sorties lisibles, erreurs compréhensibles.
+        </p>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-shield-halved"></i> Robustesse et tests · 10 points</h2>
+        <ul>
+            <li>Le projet se lance en suivant le README et ne plante pas en utilisation normale.</li>
+            <li>Il gère les erreurs et les cas limites : entrée vide ou invalide, fichier manquant, réseau coupé, valeurs extrêmes.</li>
+            <li>Il comporte des <strong>tests automatisés</strong> qu'on lance avec une seule commande (par exemple <code>pytest</code>, <code>npm test</code>). Quelques tests utiles valent mieux que cinquante tests qui ne vérifient rien.</li>
+        </ul>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fab fa-git-alt"></i> Gestion du dépôt Git · 5 points</h2>
+        <ul>
+            <li>Des messages de commit qui disent ce qui change (« Ajoute la collision entre ennemis », pas « fix » ou « update »).</li>
+            <li>Un historique lisible, avec des commits réguliers plutôt qu'un seul commit géant la veille du rendu.</li>
+            <li>Des branches utilisées quand elles ont un sens.</li>
+            <li>Un <code>.gitignore</code> propre : pas d'environnement virtuel, de <code>node_modules</code>, de fichiers de build ou de fichiers d'éditeur dans le dépôt.</li>
+            <li><strong>Aucun secret commité</strong> : un token, un mot de passe ou un fichier <code>.env</code> dans l'historique coûte des points, même s'il a été supprimé ensuite (il reste dans l'historique).</li>
+        </ul>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-wand-magic-sparkles"></i> Originalité · 5 points</h2>
+        <p>
+            La singularité de l'idée et de son traitement. Un énième to-do list peut être originale si elle prend le
+            problème par un angle inattendu ; un clone de Snake ne l'est pas s'il est identique à tous les autres.
+        </p>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-book"></i> Documentation · 5 points</h2>
+        <ul>
+            <li>Un <strong>README complet</strong> : ce que fait le projet, captures, installation, lancement, technologies utilisées.</li>
+            <li>Un <code>CONTRIBUTING.md</code> qui explique comment quelqu'un d'autre pourrait contribuer.</li>
+            <li>Des commentaires utiles, qui expliquent <em>pourquoi</em> le code fait quelque chose, pas <em>ce qu'il fait</em>. <code># incrémente i</code> ne sert à rien. <code># on part de la fin pour pouvoir supprimer pendant le parcours</code> sert.</li>
+        </ul>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-lock-open"></i> Bonus open source · +2 points</h2>
+        <p>
+            Le dépôt est <strong>public au moment de la notation</strong> et comporte un <strong>fichier de licence</strong>
+            (MIT, GPL, Apache…). Un dépôt public sans licence n'est pas open source au sens juridique et ne donne pas le bonus.
+        </p>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-scale-balanced"></i> Égalités et réclamations</h2>
+        <ul>
+            <li>En cas d'égalité, les participants concernés répondent à des questions de départage sur leur projet.</li>
+            <li>Une réclamation sur la note se fait <strong>en ticket dans les 3 jours</strong> suivant les résultats. Le détail de la note de chaque critère est communiqué au participant qui le demande.</li>
+        </ul>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-gift"></i> Le lot</h2>
+        <p>Le gagnant choisit <strong>deux lots</strong> :</p>
+        <ul>
+            <li>un mug ou un tapis de souris aux couleurs de DevHub et de sa photo de profil ;</li>
+            <li>un abonnement à l'outil d'analyse de code ou un nom de domaine.</li>
+        </ul>
+        <p>
+            Il reçoit aussi le rôle « gagnant concours fin 2026 ». Des lots personnalisés pourront récompenser un
+            projet qui excelle sur un critère en particulier.
+        </p>
+    </section>
+
+    <section class="cc-final">
+        <p>Un projet à toi, bien construit, avant le 1er janvier : il ne reste qu'à t'inscrire.</p>
+        <div class="cc-boutons">
+            <a class="cc-btn primaire" href="https://discord.gg/dZsnP4XQd8" rel="noopener"><i class="fab fa-discord"></i> Rejoindre le Discord</a>
+        </div>
+    </section>
+
+</article>
+{% endblock %}

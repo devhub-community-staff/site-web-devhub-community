@@ -1,0 +1,12 @@
+<article class="glass-card info-card{% if featured %} info-card-featured{% endif %}" style="--info-span: {{ span }};">
+    <div class="card-header">
+        <h3>{{ titre }}</h3>
+    </div>
+    <div class="card-description">{{ description }}</div>
+    <div class="info-meta">
+        {% if info.ai_category %}<span>{{ info.ai_category }}</span>{% endif %}
+        {% if info.ai_processed_at %}<span>{% t 'home.importance' n=importance %}</span>{% endif %}
+        {% if info.created_at %}<span>{{ info.created_at|date_courte }}</span>{% endif %}
+        {% if notice %}<span>{{ notice }}</span>{% endif %}
+    </div>
+</article>

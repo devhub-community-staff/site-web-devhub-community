@@ -1,0 +1,40 @@
+# DevHub Community
+
+> DevHub est une communauté francophone de développeurs, organisée autour d'un serveur Discord et d'un site web communautaire. Elle regroupe des développeurs de tous niveaux pour partager des projets, s'entraider et progresser ensemble. Aucun contenu marketing : uniquement de la technique et de l'entraide.
+
+DevHub s'adresse aux étudiants en informatique (BTS SIO, BUT Informatique, Licence, autodidactes), aux développeurs débutants cherchant un environnement bienveillant pour poser des questions sans jugement, aux développeurs intermédiaires souhaitant exposer leurs projets et recevoir des retours techniques, ainsi qu'aux professionnels et freelances cherchant un réseau de pairs francophones.
+
+Services proposés : cours de programmation gratuits chaque samedi à 21h sur Discord (débutant à avancé), showcase de projets communautaires (applications, bots Discord, outils CLI, sites web), système d'XP et de niveaux basé sur l'activité des 21 derniers jours, page de recrutement des membres For Hire, hébergement gratuit de bots Discord (Node.js ou Python) débloqué par le niveau, suggestions de la communauté votées sur Discord, articles et guides techniques rédigés par la communauté, challenges CTF pédagogiques, revues de code par langage, et demandes de cours personnalisés, services freelance ou partenariats via le formulaire de contact.
+
+Stack technique du site : Python / Django 5, MySQL/MariaDB, nginx + gunicorn, Discord OAuth2, API Mistral (traitement IA des informations communautaires), JavaScript vanilla et CSS custom. Langages représentés dans les projets : Python, JavaScript, PHP, HTML/CSS, Node.js, C, Java, Bash.
+
+## Site
+
+- [À Propos & Communauté Python](https://devhub-community.fr/communaute-python/) : présentation complète de la communauté Discord (~280 membres), spécialité Python, cours gratuits du samedi 21h, showcase et entraide
+- [Accueil](https://devhub-community.fr/) : flux d'informations communautaires (traitées par IA) et showcase des projets récents
+- [Dashboard](https://devhub-community.fr/dashboard/) : la communauté en chiffres (membres, activité, niveaux)
+- [Annonces](https://devhub-community.fr/annonces/) et [Projets](https://devhub-community.fr/projets/) : toutes les annonces et tous les projets du Discord
+- [Mon profil XP](https://devhub-community.fr/moi/) : espace perso du membre (connexion Discord) avec son niveau, sa progression et d'où viennent ses points
+- [Recrutement](https://devhub-community.fr/recrutement/) : membres For Hire (fiches validées par le staff, créées sur Discord, modifiables sur le site)
+- [Hébergement](https://devhub-community.fr/hebergement/) : hébergement de bots Discord 24 h/24 dans un espace isolé (déploiement Git ou ZIP, logs en direct), débloqué par le niveau
+- [Shop](https://devhub-community.fr/shop/) et [Roadmap](https://devhub-community.fr/roadmap/) : services débloqués par le niveau d'activité, et ce qui arrive
+- [Articles & Guides](https://devhub-community.fr/articles/) : tutoriels, retours d'expérience et présentations de projets
+- [Contact](https://devhub-community.fr/contact/) : formulaire pour demandes de cours, freelance ou partenariat
+
+## Articles
+
+- [Cours débutant en programmation](https://devhub-community.fr/articles/cours-debutant-programmation/) : présentation des cours gratuits du samedi soir
+- [Concours goodie DevHub (terminé)](https://devhub-community.fr/articles/concours-goodie-300-membres/) : archive du concours du goodie personnalisé (mug, tapis de bureau ou coque de téléphone) offert au membre le plus actif ; clos le 6 septembre 2026 au cap des 300 membres humains, avec le règlement et le barème d'activité utilisés
+- [Concours Syntax Rush](https://devhub-community.fr/articles/syntax-rush-concours-devhub/) : règlement et déroulé du concours de programmation DevHub
+- [Calendrier des vocaux communautaires 2025 S2](https://devhub-community.fr/articles/calendrier-vocaux-communautaires-2025-s2/) : planning des sessions vocales du second semestre
+- [algo-battle (ex Battle Arena)](https://devhub-community.fr/articles/battle-arena-spectator/) : arène de chars pilotés par programme, niveaux 0 et 1, API et stats en direct (panel : https://algo.devhub-community.fr)
+- [Bot Discord en casque VR](https://devhub-community.fr/articles/bot-discord-icone-casque-vr/) : afficher l'icône casque VR à côté d'un bot Discord (paquet IDENTIFY, discord.py)
+
+## Communauté
+
+- [Serveur Discord DevHub](https://discord.gg/dZsnP4XQd8) : cœur de la communauté (cours, entraide, showcase, CTF)
+
+## Optional
+
+- [Panel admin](https://devhub-community.fr/paneladmin/) : panel d'administration réservé au staff (accès via authentification Discord OAuth2)
+- [Sitemap](https://devhub-community.fr/sitemap.xml) : liste des pages indexables du site

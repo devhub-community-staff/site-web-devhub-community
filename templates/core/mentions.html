@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{# Mentions légales, RGPD, cookies, règles d'utilisation. Textes : core/lang/*.py (legal.sections = [id, titre, html]). #}
+{# À tenir à jour quand on ajoute une collecte de données (nouveau cookie, nouvelle table, nouveau service tiers). #}
+{% block head %}
+<style>
+.legal-wrap { max-width: 820px; margin: 0 auto; padding: 1rem 0 3rem; }
+.legal-wrap h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 900; margin-bottom: .5rem; }
+.legal-lead { color: var(--color-text-secondary); margin-bottom: 2rem; }
+.legal-updated { font-size: .8rem; color: var(--color-text-secondary); margin-bottom: 2rem; }
+.legal-toc { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2.5rem; }
+.legal-toc a { font-size: .82rem; font-weight: 600; text-decoration: none; color: var(--color-text); padding: .35rem .75rem; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-glass-bg); }
+.legal-toc a:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.legal-section { margin-bottom: 2rem; padding: 1.5rem; scroll-margin-top: 6rem; }
+.legal-section h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: .8rem; }
+.legal-section p, .legal-section li { color: var(--color-text-secondary); font-size: .95rem; }
+.legal-section p + p, .legal-section ul + p, .legal-section p + ul { margin-top: .7rem; }
+.legal-section ul { padding-left: 1.2rem; }
+.legal-section li + li { margin-top: .3rem; }
+.legal-section strong { color: var(--color-text); }
+.legal-section a { color: var(--color-accent); }
+.legal-section table { width: 100%; border-collapse: collapse; font-size: .88rem; margin-top: .7rem; }
+.legal-section th, .legal-section td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--color-border); vertical-align: top; color: var(--color-text-secondary); }
+.legal-section th { color: var(--color-text); font-weight: 700; }
+.legal-table-wrap { overflow-x: auto; }
+/* Mobile : les tableaux à 3 colonnes deviennent des fiches empilées */
+@media (max-width: 600px) {
+    .legal-section { padding: 1.1rem; }
+    .legal-section table, .legal-section tbody, .legal-section tr, .legal-section td { display: block; width: 100%; }
+    .legal-section tr:first-child { display: none; }
+    .legal-section tr { padding: .6rem 0; border-bottom: 1px solid var(--color-border); }
+    .legal-section tr:last-child { border-bottom: 0; }
+    .legal-section td { border: 0; padding: .15rem 0; font-size: .88rem; }
+    .legal-section td + td::before { content: '→ '; color: var(--color-accent); }
+}
+</style>
+{% endblock %}
+{% block content %}
+<section class="content-section legal-wrap">
+    <h1>{% t 'legal.h1' %}</h1>
+    <p class="legal-lead">{% t 'legal.lead' %}</p>
+    {% t 'legal.updated_date' as maj %}
+    <p class="legal-updated">{% t 'legal.updated' date=maj %}</p>
+
+    {% t 'legal.sections' as sections %}
+    <nav class="legal-toc" aria-label="{% t 'legal.toc_aria' %}">
+        {% for id, titre, html in sections %}<a href="#{{ id }}">{{ titre }}</a>{% endfor %}
+    </nav>
+
+    {% for id, titre, html in sections %}
+    <article class="glass-card legal-section" id="{{ id }}">
+        <h2>{{ titre }}</h2>
+        {{ html|safe }}{# HTML de confiance : écrit dans core/lang/*.py #}
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

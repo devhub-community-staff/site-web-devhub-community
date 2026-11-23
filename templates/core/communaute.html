@@ -1,0 +1,50 @@
+{% extends "base.html" %}{% load seo %}
+{# À propos / communauté Python (ancien communaute-python.php, alias a-propos.php). #}
+{% block head %}
+<script type="application/ld+json">{% ld_about %}</script>
+{% endblock %}
+{% block content %}
+<section class="hero-section" style="text-align: center; padding: 4rem 1rem 2rem 1rem;">
+    <div class="hero-content" style="max-width: 850px; margin: 0 auto;">
+        <span style="background: rgba(88, 166, 255, 0.15); color: #58A6FF; border: 1px solid rgba(88, 166, 255, 0.3); padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; display: inline-block; margin-bottom: 1rem;">
+            {% t 'about.badge' %}
+        </span>
+        <h1 style="font-size: 2.2rem; line-height: 1.3; margin-bottom: 1rem;">{% t 'about.h1' %}</h1>
+        <p class="subtitle" style="font-size: 1.1rem; color: var(--color-text-secondary); max-width: 750px; margin: 0 auto 2rem auto; line-height: 1.6;">
+            {% t 'about.subtitle' %}
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="{{ discord_invite }}" target="_blank" rel="noopener noreferrer" class="btn-primary-glow" style="padding: 0.8rem 1.8rem; font-size: 1rem;">
+                <i class="fab fa-discord" style="margin-right: 8px;"></i> {% t 'about.join' %}
+            </a>
+            <a href="{{ url_cours }}" class="glass-card" style="padding: 0.8rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600; color: var(--color-text);">
+                {% t 'about.courses' %}
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="content-section" style="max-width: 1100px; margin: 0 auto; padding: 2rem 1rem;">
+    <h2 class="section-title" style="text-align: center; margin-bottom: 2.5rem;">{% t 'about.why' %}</h2>
+    <div class="card-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        {% t 'about.cards' as cartes %}
+        {% for emoji, titre, texte in cartes %}
+        <div class="glass-card" style="padding: 1.8rem;">
+            <div style="font-size: 2rem; margin-bottom: 0.8rem;">{{ emoji }}</div>
+            <h3 style="margin-bottom: 0.5rem;">{{ titre }}</h3>
+            <p style="color: var(--color-text-secondary); font-size: 0.95rem; line-height: 1.5;">{{ texte }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section style="max-width: 900px; margin: 3rem auto; padding: 2.5rem 1.5rem; text-align: center; background: rgba(88, 166, 255, 0.05); border: 1px solid rgba(88, 166, 255, 0.2); border-radius: 16px;">
+    <h2 style="font-size: 1.8rem; margin-bottom: 1rem;">{% t 'about.kind_title' %}</h2>
+    <p style="font-size: 1.05rem; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
+        {% th 'about.kind_text' %}
+    </p>
+    <a href="{{ discord_invite }}" target="_blank" rel="noopener noreferrer" class="btn-primary-glow" style="padding: 0.8rem 2rem; font-size: 1.05rem;">
+        <i class="fab fa-discord" style="margin-right: 8px;"></i> {% t 'about.join_280' %}
+    </a>
+</section>
+{% endblock %}

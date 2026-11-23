@@ -1,0 +1,165 @@
+{% extends "articles/base.html" %}
+{% block article %}
+<style>
+.cc { overflow-x: hidden; }
+.cc-hero { position: relative; text-align: center; padding: 72px 24px 64px; overflow: hidden; }
+.cc-hero::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(88, 166, 255, .18) 0%, transparent 70%);
+}
+.cc-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(88, 166, 255, .12); border: 1px solid rgba(88, 166, 255, .35); color: var(--color-accent);
+    padding: 5px 16px; border-radius: 999px; font-size: .78rem; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1.6rem;
+}
+.cc-hero h1 {
+    font-size: clamp(2rem, 5.4vw, 3.2rem); font-weight: 900; line-height: 1.12;
+    background: linear-gradient(135deg, var(--color-text) 20%, #58A6FF 70%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    max-width: 860px; margin: 0 auto 1.3rem;
+}
+.cc-pills { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.cc-pills span {
+    background: var(--color-glass-bg); border: 1px solid var(--color-glass-border); border-radius: 8px;
+    padding: 8px 16px; font-size: .85rem; color: var(--color-text-secondary); display: flex; align-items: center; gap: 7px;
+}
+.cc-pills span i { color: var(--color-accent); }
+.cc-section { max-width: 860px; margin: 0 auto; padding: 40px 24px; }
+.cc-section h2 {
+    font-size: clamp(1.45rem, 3.4vw, 2rem); font-weight: 800; color: var(--color-card-title);
+    margin-bottom: 1.1rem; display: flex; align-items: center; gap: 12px;
+}
+.cc-section h2 i { color: var(--color-accent); font-size: .85em; }
+.cc-section p, .cc-section li { color: var(--color-text-secondary); line-height: 1.8; }
+.cc-section p { margin-bottom: 1rem; }
+.cc-section ul, .cc-section ol { padding-left: 1.3rem; margin-bottom: 1rem; }
+.cc-section li { margin-bottom: .5rem; }
+.cc-section strong { color: var(--color-text); }
+.cc a:not(.cc-btn) { color: var(--color-accent); }
+.cc-etapes { list-style: none; counter-reset: etape; padding-left: 0 !important; display: grid; gap: 1rem; }
+.cc-etapes li { counter-increment: etape; display: grid; grid-template-columns: 2.2rem 1fr; gap: .9rem; align-items: start; }
+.cc-etapes li::before {
+    content: counter(etape); width: 2.2rem; height: 2.2rem; display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; background: rgba(88, 166, 255, .14); color: var(--color-accent); font-weight: 800;
+}
+.cc-final { text-align: center; padding: 48px 24px 72px; }
+.cc-final p { color: var(--color-text-secondary); margin-bottom: 1.4rem; }
+.cc-boutons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.cc-btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: .75rem 1.4rem; border-radius: 8px; font-weight: 700;
+    text-decoration: none; border: 1px solid var(--color-border); color: var(--color-text);
+}
+.cc-btn.primaire { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+.cc-btn:hover { border-color: var(--color-glass-hover-border); }
+</style>
+
+<article class="cc">
+
+    <section class="cc-hero">
+        <div class="cc-kicker"><i class="fas fa-code-branch"></i> Collaborative project</div>
+        <h1>CollaBot: learn to code by building a Discord bot together</h1>
+        <div class="cc-pills">
+            <span><i class="fab fa-discord"></i> A Discord bot built together</span>
+            <span><i class="fas fa-door-open"></i> Open to everyone</span>
+            <span><i class="fas fa-seedling"></i> Starting from scratch</span>
+            <span><i class="fab fa-github"></i> On GitHub</span>
+        </div>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-lightbulb"></i> The idea</h2>
+        <p>
+            CollaBot starts from an empty repository: the project's folder on GitHub holds nothing but a README,
+            the file that introduces the project. Not a single line of code yet.
+        </p>
+        <p>
+            Everyone adds a brick: a function, a fix, a line of documentation. The bot grows
+            <strong>one commit at a time</strong>. A commit is a saved change, with a message that says what it does.
+        </p>
+        <p>
+            The bot isn't the goal. The goal is to learn by building it: learn to code, and above all learn to work
+            as a team with <strong>Git</strong>. Git is the tool that keeps the history of every change and lets
+            several people work on the same code without stepping on each other's toes.
+        </p>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-users"></i> Who is it for?</h2>
+        <p>
+            Everyone. The project is <strong>open to all</strong>, whether you're already on the DevHub Discord or not.
+        </p>
+        <p>
+            Just opened a terminal for the first time? There's room for you. Been coding for years? There's room
+            for you too. Reviewing other people's code, giving advice, helping someone past an error they're stuck
+            on: that counts just as much as writing code.
+        </p>
+        <p>
+            No schedule, no commitment. You contribute whenever you like, as much as you like.
+        </p>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-list-check"></i> How to take part</h2>
+        <ol class="cc-etapes">
+            <li><div>
+                <strong>Create a GitHub account.</strong> GitHub is the site that hosts the project's code and where
+                all the teamwork happens. The account is free.
+            </div></li>
+            <li><div>
+                <strong>Learn the Git basics.</strong> Four moves are enough to get started:
+                <em>clone</em> the repository (copy it to your computer), <em>create a branch</em> (your own working
+                copy, where you can change things without touching the main version), <em>commit</em> (save a change)
+                and <em>open a pull request</em> (propose your change so it can be reviewed, then added to the project).
+                The <a href="https://github.com/firstcontributions/first-contributions" rel="noopener">First Contributions</a>
+                guide walks you through all of it, step by step.
+            </div></li>
+            <li><div>
+                <strong>Pick a task.</strong> Have a look at the repository's <em>issues</em>: tickets that describe
+                a bug, an idea or something to do. Got an idea that isn't there? Open an issue to suggest it. When a
+                task catches your eye, comment "I'll take it" so two people don't end up doing the same thing.
+            </div></li>
+            <li><div>
+                <strong>One pull request, one thing.</strong> A fix, a function or a page of docs, not everything at
+                once: it's much easier to review. In the description, explain what you did and how you tested it.
+            </div></li>
+        </ol>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-magnifying-glass"></i> Code reviews</h2>
+        <p>
+            Every pull request is reviewed before it's merged, that is, added to the main version of the bot.
+        </p>
+        <p>
+            It isn't an exam. A review is there to explain what could be better, and why. It's often where you
+            learn the most: another way to write something, a case you hadn't thought of, a good habit to pick up.
+        </p>
+        <p>
+            Being asked for changes is normal. It happens to everyone, even the most experienced developers. You
+            fix things on your branch, and the pull request updates itself.
+        </p>
+    </section>
+
+    <section class="cc-section">
+        <h2><i class="fas fa-circle-question"></i> Got a question?</h2>
+        <p>
+            Ask it on the <a href="https://discord.gg/dZsnP4XQd8" rel="noopener">DevHub Discord</a>, or right in the
+            issue on GitHub. There's no such thing as a silly question: if you're stuck somewhere, chances are someone
+            else got stuck in the same place.
+        </p>
+    </section>
+
+    <section class="cc-final">
+        <p>
+            The repository is open and waiting for its first contributions:<br>
+            <a href="https://github.com/devhub-community-staff/collabot" rel="noopener"><strong>github.com/devhub-community-staff/collabot</strong></a>
+        </p>
+        <div class="cc-boutons">
+            <a class="cc-btn" href="https://github.com/devhub-community-staff/collabot" rel="noopener"><i class="fab fa-github"></i> See the CollaBot repository</a>
+            <a class="cc-btn primaire" href="https://discord.gg/dZsnP4XQd8" rel="noopener"><i class="fab fa-discord"></i> Join the Discord</a>
+        </div>
+    </section>
+
+</article>
+{% endblock %}

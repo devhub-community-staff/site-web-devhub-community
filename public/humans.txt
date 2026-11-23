@@ -1,0 +1,13 @@
+/* TEAM */
+    Créateur / développeur : Lux Gryphon (Luc)
+    Site : https://devhub-community.fr
+    Discord : https://discord.gg/dZsnP4XQd8
+
+/* THANKS */
+    Le staff DevHub et les membres du serveur, qui font vivre la communauté.
+
+/* SITE */
+    Langues : français, anglais (/en/)
+    Stack : Python / Django 5, gunicorn, nginx, MySQL/MariaDB, bot Discord en Python (discord.py)
+    Design : fait maison, mode clair / sombre, fond topographique
+    Hébergement : VPS Ubuntu

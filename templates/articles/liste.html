@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{# Liste des articles (ancien articles.php). #}
+{% block content %}
+<section class="content-section">
+    <h1 class="section-title">{% t 'articles.h1' %}</h1>
+    <div class="card-grid">
+        {% for a in articles %}
+            <a href="{% url 'articles:article' slug=a.slug %}" class="glass-card" style="text-decoration: none; color: inherit;">
+                <div class="card-header">
+                    <div class="project-avatar-icon" style="background-color: var(--color-accent); color: white; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%;">
+                        <i class="fas fa-file-alt" style="font-size: 20px;"></i>
+                    </div>
+                    <h3>{{ a.titre }}</h3>
+                </div>
+                <div class="card-description">{{ a.description }}</div>
+                <div class="card-footer">
+                    <span>{% t 'articles.read' %} <i class="fas fa-arrow-right" style="margin-left: 5px; font-size: 0.8rem;"></i></span>
+                    <span style="font-size: 0.75rem; color: var(--color-text-secondary);">{{ a.date|xp_date }}</span>
+                </div>
+            </a>
+        {% empty %}
+            <p style="color: var(--color-text-secondary); text-align: center; grid-column: 1 / -1;">{% t 'articles.empty' %}</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
