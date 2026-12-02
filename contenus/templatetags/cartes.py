@@ -1,4 +1,4 @@
-"""Cartes d'annonce et de projet, pagination — {% load cartes %}."""
+"""Cartes d'annonce et de post du forum, pagination — {% load cartes %}."""
 import zlib
 
 from django import template
@@ -31,16 +31,27 @@ def carte_info(info: dict, span: int = 6):
     }
 
 
-@register.inclusion_tag("contenus/carte_projet.html")
-def carte_projet(projet: dict, extrait: int = 150):
-    """Carte d'un projet : pastille ronde avec l'icône du langage, couleur dérivée du titre."""
-    titre = projet.get("title") or ""
+@register.inclusion_tag("contenus/carte_forum.html")
+def carte_forum(post: dict, extrait: int = 0):
+    """Carte d'un post du forum : texte réécrit par l'IA (jamais le message brut), forum, tags, lien Discord.
+    extrait > 0 coupe le résumé (accueil)."""
+    titre = str(post.get("title") or "")
+    resume = str(post.get("summary") or "").strip()
+    if extrait and len(resume) > extrait:
+        resume = resume[:extrait].rsplit(" ", 1)[0].rstrip(" ,;:.") + "…"
+    forum = services.libelle_forum(post["forum"]) if post.get("forum") else ""
+    langage = str(post.get("language") or "").strip()
     return {
-        "projet": projet,
+        "post": post,
         "titre": markdown.plain_title(titre),
-        "icone": ICONES_LANGAGE.get(str(projet.get("language") or "").lower(), "fas fa-code"),
+        "resume": resume,
+        "forum": forum,
+        "langage": "" if langage.lower() == forum.lower() else langage,   # pas « Python · Python »
+        "tags": services.tags_post(post.get("tags")),
+        "lien": services.lien_discord(post),
+        "icone": ICONES_LANGAGE.get(langage.lower(), "fas fa-comments"),
         "hue": zlib.crc32(titre.encode("utf-8")) % 360,
-        "description": mark_safe(markdown.extrait(projet.get("description"), extrait)),
+        "notice": t("i18n.machine_notice") if post.get("translated") else "",
     }
 
 
@@ -48,8 +59,9 @@ def carte_projet(projet: dict, extrait: int = 150):
 def pagination(url: str, page: int, par_page: int, total: int):
     """Liens « plus récent / plus ancien »."""
     pages = max(1, -(-total // max(1, par_page)))
+    sep = "&" if "?" in url else "?"                     # l'adresse peut déjà porter un filtre (?forum=…)
     return {
         "url": url, "page": page, "pages": pages,
-        "prev_url": url if page - 1 <= 1 else f"{url}?page={page - 1}",
-        "next_url": f"{url}?page={page + 1}",
+        "prev_url": url if page - 1 <= 1 else f"{url}{sep}page={page - 1}",
+        "next_url": f"{url}{sep}page={page + 1}",
     }

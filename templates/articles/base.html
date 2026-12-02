@@ -1,6 +1,0 @@
-{% extends "base.html" %}{% load seo %}
-{# Gabarit commun des articles : le contenu vient de templates/articles/<lang>/<slug>.html (bloc article). #}
-{% block head %}
-<script type="application/ld+json">{% ld_article page_title page_description %}</script>
-{% endblock %}
-{% block content %}{% block article %}{% endblock %}{% endblock %}

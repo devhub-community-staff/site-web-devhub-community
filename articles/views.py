@@ -1,47 +1,47 @@
 """
-Articles rédigés : liste + page d'un article.
+Articles : liste + page d'un article, lus en base (écrits depuis le panel, /paneladmin/articles/).
 
-Un article = une entrée dans articles/registre.py + un gabarit HTML
-(templates/articles/fr/<slug>.html, et en/<slug>.html s'il est traduit).
-La version anglaise est générée par botpython/translate_articles.py puis
-relue ; un article sans version EN n'apparaît pas dans la liste EN et son
-hreflang n'est pas émis.
+Un article sans version anglaise publiée n'apparaît pas dans la liste EN, n'a pas de page
+/en/ et pas de hreflang. Un brouillon, un article archivé ou programmé (date future) répond 404.
+Une ancienne adresse (slug renommé) redirige en 301 vers la nouvelle.
 """
-from django.http import Http404
+from django.http import Http404, HttpResponsePermanentRedirect
 from django.shortcuts import render
 
 from core.i18n import langue_courante, t
 
-from .registre import ARTICLES
-
-
-def _dans_langue(a: dict, lang: str) -> dict:
-    if lang == "en" and a.get("en"):
-        return {**a, "titre": a.get("titre_en") or a["titre"], "description": a.get("description_en") or a["description"]}
-    return a
+from . import services
 
 
 def liste(request):
     lang = langue_courante()
-    visibles = [_dans_langue(a, lang) for a in ARTICLES if lang == "fr" or a.get("en")]
     return render(request, "articles/liste.html", {
         "page_title": t("articles.title"),
         "page_description": t("articles.description"),
-        "articles": visibles,
+        "articles": [services.carte(a, lang) for a in services.publies(lang)],
     })
 
 
 def article(request, slug: str):
     lang = langue_courante()
-    a = next((x for x in ARTICLES if x["slug"] == slug), None)
+    a, nouveau = services.trouver(slug)
     if a is None:
+        if nouveau:
+            return HttpResponsePermanentRedirect(services.url_article(nouveau, lang))
         raise Http404
-    if lang == "en" and not a.get("en"):
-        raise Http404                       # pas encore traduit : pas de page anglaise
-    a = _dans_langue(a, lang)
-    return render(request, f"articles/{lang}/{slug}.html", {
-        "page_title": a["titre"],
-        "page_description": a["description"],
-        "article": a,
-        "has_en": bool(a.get("en")),
+    if not a.en_ligne() or (lang == "en" and not a.a_anglais()):
+        raise Http404
+    return rendre_page(request, services.page(a, lang))
+
+
+def rendre_page(request, p: dict, apercu: bool = False):
+    """Page d'un article (aussi utilisée par l'aperçu de l'éditeur du panel)."""
+    return render(request, "articles/article.html", {
+        "page_title": p["titre_page"],
+        "page_description": p["description"],
+        "page_image": p["image"],
+        "page_robots": "noindex, nofollow" if (p["noindex"] or apercu) else "",
+        "has_en": p["has_en"],
+        "article": p,
+        "apercu": apercu,
     })

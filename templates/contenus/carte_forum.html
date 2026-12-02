@@ -1,0 +1,18 @@
+<article class="glass-card forum-card">
+    {% if post.a_image %}<img class="forum-image" src="{% url 'contenus:forum_image' post.id %}" alt="" loading="lazy" decoding="async">{% endif %}
+    <div class="card-header">
+        <div class="project-avatar-icon forum-pastille" style="--hue: {{ hue }};" aria-hidden="true"><i class="{{ icone }}"></i></div>
+        <h3>{{ titre }}</h3>
+    </div>
+    <div class="card-description">{{ resume }}</div>
+    {% if tags %}<ul class="forum-tags" aria-label="{% t 'forum.tags' %}">{% for tag in tags %}<li>{{ tag }}</li>{% endfor %}</ul>{% endif %}
+    <div class="card-footer">
+        <span class="forum-meta">
+            {% if forum %}<span class="forum-nom">{{ forum }}</span>{% endif %}
+            {% if langage %}<span>{{ langage }}</span>{% endif %}
+            {% if post.created_at %}<time datetime="{{ post.created_at|date:'Y-m-d' }}">{{ post.created_at|date_courte }}</time>{% endif %}
+            {% if notice %}<span>{{ notice }}</span>{% endif %}
+        </span>
+        {% if lien %}<a class="forum-lien" href="{{ lien }}" target="_blank" rel="noopener">{% t 'forum.voir_discord' %} <i class="fab fa-discord" aria-hidden="true"></i></a>{% endif %}
+    </div>
+</article>

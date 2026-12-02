@@ -11,9 +11,9 @@ Stack technique du site : Python / Django 5, MySQL/MariaDB, nginx + gunicorn, Di
 ## Site
 
 - [À Propos & Communauté Python](https://devhub-community.fr/communaute-python/) : présentation complète de la communauté Discord (~280 membres), spécialité Python, cours gratuits du samedi 21h, showcase et entraide
-- [Accueil](https://devhub-community.fr/) : flux d'informations communautaires (traitées par IA) et showcase des projets récents
+- [Accueil](https://devhub-community.fr/) : flux d'informations communautaires (traitées par IA) et derniers posts du forum
 - [Dashboard](https://devhub-community.fr/dashboard/) : la communauté en chiffres (membres, activité, niveaux)
-- [Annonces](https://devhub-community.fr/annonces/) et [Projets](https://devhub-community.fr/projets/) : toutes les annonces et tous les projets du Discord
+- [Annonces](https://devhub-community.fr/annonces/) et [Forum](https://devhub-community.fr/forum/) : toutes les annonces, et les posts des forums du Discord (questions, projets, demandes de dev) résumés par IA
 - [Mon profil XP](https://devhub-community.fr/moi/) : espace perso du membre (connexion Discord) avec son niveau, sa progression et d'où viennent ses points
 - [Recrutement](https://devhub-community.fr/recrutement/) : membres For Hire (fiches validées par le staff, créées sur Discord, modifiables sur le site)
 - [Hébergement](https://devhub-community.fr/hebergement/) : hébergement de bots Discord 24 h/24 dans un espace isolé (déploiement Git ou ZIP, logs en direct), débloqué par le niveau

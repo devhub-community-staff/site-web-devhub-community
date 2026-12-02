@@ -58,10 +58,10 @@
     </style>
 
     {# Open Graph / Twitter #}
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="{% if article %}article{% else %}website{% endif %}">
     <meta property="og:title" content="{{ page_title|default:'DevHub Community' }}">
     <meta property="og:description" content="{{ page_description }}">
-    <meta property="og:image" content="{{ site_url }}/static/assets/logo.webp">
+    <meta property="og:image" content="{% if page_image %}{{ page_image }}{% else %}{{ site_url }}/static/assets/logo.webp{% endif %}">
     <meta property="og:url" content="{{ canonical_url }}">
     <meta property="og:locale" content="{% if lang == 'en' %}en_US{% else %}fr_FR{% endif %}">
     {% if has_en and not page_untranslated %}<meta property="og:locale:alternate" content="{% if lang == 'en' %}fr_FR{% else %}en_US{% endif %}">{% endif %}
@@ -69,7 +69,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ page_title|default:'DevHub Community' }}">
     <meta name="twitter:description" content="{{ page_description }}">
-    <meta name="twitter:image" content="{{ site_url }}/static/assets/logo.webp">
+    <meta name="twitter:image" content="{% if page_image %}{{ page_image }}{% else %}{{ site_url }}/static/assets/logo.webp{% endif %}">
 
     <script type="application/ld+json">{% ld_site page_title canonical_url %}</script>
 {% block head %}{% endblock %}

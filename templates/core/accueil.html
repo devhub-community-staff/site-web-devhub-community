@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% load cartes %}
-{# Accueil (ancien index.php) : hero + widget, aperçu dashboard (global + perso), dernières annonces, derniers projets, CTA. #}
+{# Accueil (ancien index.php) : hero + widget, aperçu dashboard (global + perso), dernières annonces, derniers posts du forum, CTA. #}
 {% block head %}
 <style>
 .hero-with-widget { display: grid; grid-template-columns: 350px 1fr; gap: 3.5rem; align-items: center; text-align: left; max-width: 1050px; margin: 0 auto; padding: 2rem 0; }
@@ -96,7 +96,7 @@
         <h1>{% t 'home.hero_h1' %}</h1>
         <p class="subtitle">{% t 'home.hero_subtitle' %}</p>
         <div class="hero-actions">
-            <a href="{% url 'contenus:projets' %}" class="btn-primary-glow">{% t 'home.explore' %}</a>
+            <a href="{% url 'contenus:forum' %}" class="btn-primary-glow">{% t 'home.explore' %}</a>
             <a href="{{ discord_invite }}" target="_blank" rel="noopener noreferrer" class="btn-discord">
                 <i class="fab fa-discord"></i> {% t 'home.join_discord' %}
             </a>
@@ -219,9 +219,9 @@
     {% if projets %}
     <div class="home-row">
         <div class="home-row-track">
-            {% for projet in projets %}{% carte_projet projet 160 %}{% endfor %}
+            {% for post in projets %}{% carte_forum post 160 %}{% endfor %}
         </div>
-        <div class="home-row-fade"><a href="{% url 'contenus:projets' %}" class="btn-primary-glow">{% t 'home.voir_tout' %} <i class="fas fa-arrow-right" style="margin-left:.5rem"></i></a></div>
+        <div class="home-row-fade"><a href="{% url 'contenus:forum' %}" class="btn-primary-glow">{% t 'home.voir_tout' %} <i class="fas fa-arrow-right" style="margin-left:.5rem"></i></a></div>
     </div>
     {% else %}
         <p style="color: var(--color-text-secondary);">{% t 'home.projects_empty' %}</p>

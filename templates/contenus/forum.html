@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% load cartes %}
+{# Section Forum : les posts des forums publics du Discord, réécrits et filtrés par l'IA du bot (table projets). #}
+{% block content %}
+<section class="content-section" id="forum">
+    <h1 class="section-title">{% t 'showcase.h1' %}</h1>
+    <p class="section-lead">{% t 'showcase.lead' %}</p>
+    {% if onglets|length > 1 %}
+    <nav class="forum-onglets" aria-label="{% t 'forum.filtre' %}">
+        <a href="{{ url_forum }}"{% if not choisi %} aria-current="page"{% endif %}>{% t 'forum.tous' %}</a>
+        {% for o in onglets %}<a href="{{ o.url }}"{% if choisi == o.slug %} aria-current="page"{% endif %}>{{ o.libelle }} <span>{{ o.n }}</span></a>{% endfor %}
+    </nav>
+    {% endif %}
+    <div class="card-grid">
+        {% for post in posts %}{% carte_forum post %}{% empty %}
+            <p style="color: var(--color-text-secondary); text-align: center; grid-column: 1 / -1;">{% t 'home.projects_empty' %}</p>
+        {% endfor %}
+    </div>
+    {% pagination url_liste page par_page total %}
+</section>
+{% endblock %}

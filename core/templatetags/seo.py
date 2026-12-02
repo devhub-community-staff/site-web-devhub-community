@@ -79,14 +79,24 @@ def ld_site(page_title="", canonical_url=""):
 
 
 @register.simple_tag
-def ld_article(titre, description):
-    return _json({
-        "@context": "https://schema.org", "@type": "TechArticle",
-        "headline": titre, "description": description,
-        "publisher": {"@type": "Organization", "name": "DevHub Community", "url": SITE + "/",
+def ld_article(article, url=""):
+    """Article (dict de articles.services.page) : type choisi dans l'éditeur, dates, image et mots-clés."""
+    objet = {
+        "@context": "https://schema.org", "@type": article.get("type_schema") or "TechArticle",
+        "headline": article.get("titre_page") or article.get("titre"), "description": article.get("description"),
+        "publisher": {"@id": SITE + "/#organization", "@type": "Organization", "name": "DevHub Community", "url": SITE + "/",
                       "logo": {"@type": "ImageObject", "url": SITE + "/static/assets/logo.webp"}},
         "inLanguage": _lang_ld(),
-    })
+    }
+    if url:
+        objet["mainEntityOfPage"] = url
+    if article.get("date"):
+        objet["datePublished"] = article["date"].isoformat()
+        objet["dateModified"] = (article.get("maj") or article["date"]).isoformat()
+    objet["image"] = article.get("image") or SITE + "/static/assets/logo.webp"
+    if article.get("mots_cles"):
+        objet["keywords"] = article["mots_cles"]
+    return _json(objet)
 
 
 @register.simple_tag

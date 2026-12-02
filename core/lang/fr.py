@@ -6,7 +6,7 @@ t() retombe sur la valeur française : le site n'affiche jamais une clé brute.
 
 Les textes des annonces/projets (base de données) et le corps des articles ne
 passent pas par ici : ils sont traduits par l'IA du bot (table contenu_i18n)
-et par templates/articles/en/*.html.
+et par les champs anglais de l'éditeur d'articles du panel.
 
 Les valeurs qui contiennent du HTML volontaire (legal.sections, shop.regle_*,
 about.kind_text) s'affichent avec {% th %} au lieu de {% t %}.
@@ -21,7 +21,7 @@ STRINGS = {
     # --- En-tête / navigation ------------------------------------------------
     'nav.home'     : 'Accueil',
     'nav.articles' : 'Articles',
-    'nav.showcase' : 'Projets',
+    'nav.showcase' : 'Forum',
     'nav.community': 'Communauté',
     'nav.contact'  : 'Contact',
     'nav.stats'    : 'Panel admin',
@@ -73,16 +73,16 @@ STRINGS = {
     'home.description'   : 'DevHub, communauté Discord francophone d\'entraide pour développeurs : cours de programmation gratuits le samedi à 21h, showcase de projets, revues de code.',
     'home.hero_h1'       : 'Codez mieux, ensemble',
     'home.hero_subtitle' : 'Rejoins une communauté de devs : partage tes projets, progresse avec les autres, et si tu recrutes, trouve des profils motivés sur des projets concrets.',
-    'home.explore'       : 'Explorer les projets',
+    'home.explore'       : 'Explorer le forum',
     'home.join_discord'  : 'Rejoindre le Discord',
     'home.widget_title'  : 'Widget Discord DevHub Community',
     'home.infos_title'   : 'Informations',
     'home.importance'    : 'Importance {n}/5',
     'home.infos_error'   : 'Erreur de chargement des informations: ',
     'home.infos_empty'   : 'Aucune information à afficher pour le moment.',
-    'home.showcase_title': 'Projets',
+    'home.showcase_title': 'Forum',
     'home.projects_error': 'Erreur de chargement des projets: ',
-    'home.projects_empty': 'Aucun projet à afficher pour le moment.',
+    'home.projects_empty': 'Aucun post à afficher pour le moment.',
 
     # --- Liste des articles --------------------------------------------------
     'articles.title'      : 'Articles & Guides Techniques - DevHub',
@@ -92,6 +92,12 @@ STRINGS = {
     'articles.empty'      : 'Aucun article n\'a encore été publié.',
     'articles.preview_default': 'Cliquez pour lire l\'article complet.',
     'articles.date_format': 'd/m/Y',
+    'articles.read_time'  : '{n} min de lecture',
+    'articles.updated'    : 'mis à jour le {date}',
+    'articles.back'       : 'Tous les articles',
+    'articles.copied'     : 'Copié',
+    'articles.discuss'    : 'En parler sur le Discord',
+    'articles.preview_banner': 'Aperçu : cette page n\'est pas publiée telle quelle.',
 
     # --- Contact -------------------------------------------------------------
     'contact.title'      : 'Contact & Demandes (Cours, Freelance, Partenariat) - DevHub',
@@ -693,10 +699,10 @@ STRINGS = {
     'home.dash_niveaux'  : 'Les niveaux',
     'home.dash_top'      : 'Les plus actifs ({n} j)',
     'home.infos_more'    : 'Voir toutes les annonces',
-    'home.showcase_more' : 'Voir tous les projets',
+    'home.showcase_more' : 'Voir tout le forum',
     'home.voir_tout'      : 'Voir tout',
     'home.infos_latest'  : 'Dernières annonces',
-    'home.showcase_latest': 'Derniers projets',
+    'home.showcase_latest': 'Derniers posts',
 
     # --- Mon espace ------------------------------------------------------------
     'moi.title'       : 'Mon espace DevHub',
@@ -751,10 +757,21 @@ STRINGS = {
     'annonces.description': 'Toutes les annonces du serveur Discord DevHub : événements, concours, cours, nouveautés. Résumées automatiquement et classées par importance.',
     'annonces.h1'         : 'Annonces',
     'annonces.lead'       : 'Tout ce qui est annoncé sur le Discord, de la plus récente à la plus ancienne.',
-    'showcase.title'      : 'Projets et demandes de la communauté DevHub',
-    'showcase.description': 'Les projets partagés et les demandes de développeurs postés sur le Discord DevHub : sites, bots, jeux, applications. Trouve un projet à rejoindre ou de l\'inspiration.',
-    'showcase.h1'         : 'Projets',
-    'showcase.lead'       : 'Les projets et demandes de dev postés par les membres, du plus récent au plus ancien.',
+    'showcase.title'      : 'Forum de la communauté DevHub',
+    'showcase.description': 'Questions, projets partagés et demandes de dev postés dans les forums du Discord DevHub (Python, JavaScript, web…), résumés pour le site.',
+    'showcase.h1'         : 'Forum',
+    'showcase.lead'       : 'Les posts des forums du Discord, résumés et triés automatiquement, du plus récent au plus ancien. La discussion continue sur Discord.',
+    'forum.tous'          : 'Tous',
+    'forum.filtre'        : 'Filtrer par forum',
+    'forum.tags'          : 'Mots-clés',
+    'forum.voir_discord'  : 'Voir sur Discord',
+    'forum.f_question'    : 'Questions',
+    'forum.f_python'      : 'Python',
+    'forum.f_javascript'  : 'JavaScript',
+    'forum.f_web'         : 'Web',
+    'forum.f_autres'      : 'Autres langages',
+    'forum.f_projets'     : 'Projets partagés',
+    'forum.f_demandes'    : 'Demandes de dev',
     'pagination.prev'     : 'Plus récent',
     'pagination.next'     : 'Plus ancien',
     'pagination.page'     : 'Page {p} / {n}',
@@ -1003,6 +1020,15 @@ STRINGS = {
     'panel.heb.deja'                : 'Cette commande n\'est plus dans l\'état attendu (quelqu\'un a déjà agi ?).',
     'panel.heb.limite'              : 'Trop d\'actions en peu de temps : réessaie dans une minute.',
     'panel.heb.audit_ko'            : 'Journal d\'audit indisponible : action annulée.',
+    'panel.nav.articles'            : 'Articles',
+    'panel.articles.lead'           : 'Écrire, publier et corriger les articles du site. Rien à redéployer : un article publié est en ligne (et dans le sitemap) dès l\'enregistrement.',
+    'panel.articles.limite'         : 'Trop d\'actions en peu de temps : réessaie dans une minute (ton texte est toujours dans le formulaire).',
+    'panel.articles.erreurs'        : 'L\'article n\'est pas enregistré : corrige les champs signalés.',
+    'panel.articles.enregistre'     : 'Article enregistré (version {version}).',
+    'panel.articles.conflit_court'  : 'L\'article a été modifié entre-temps : recharge la page avant de recommencer.',
+    'panel.articles.restaure'       : 'Version {version} remise en place (nouvelle version {nouvelle}).',
+    'panel.articles.audit_ko'       : 'Journal d\'audit indisponible : rien n\'a été enregistré.',
+    'panel.articles.confirmation_requise': 'Cette action demande une confirmation : active JavaScript pour la valider.',
     'heb.en_savoir_plus': 'Comment ça marche, règles et limites',
     'shop.bientot_dispo' : 'Bientôt disponible',
     'shop.ouvrir_panel' : 'Ouvrir le panel',

@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% load seo %}
+{# Page d'un article (contenu en base, écrit depuis le panel). Le corps est déjà rendu par articles/rendu.py. #}
+{% block head %}
+<style>{% include_static 'css/articles.css' %}</style>
+<meta property="article:published_time" content="{{ article.date|date:'Y-m-d' }}">
+{% if article.maj %}<meta property="article:modified_time" content="{{ article.maj|date:'Y-m-d' }}">{% endif %}
+{% if article.mots_cles %}<meta name="keywords" content="{{ article.mots_cles }}">{% endif %}
+<script type="application/ld+json">{% ld_article article canonical_url %}</script>
+{% if article.head_html %}{{ article.head_html|safe }}{% endif %}
+{% endblock %}
+{% block content %}
+{% if apercu %}<p class="art-apercu">{% t 'articles.preview_banner' %}</p>{% endif %}
+<article class="art">
+    <header class="art-hero">
+        {% if article.surtitre %}<p class="art-surtitre">{{ article.surtitre|safe }}</p>{% endif %}
+        <h1>{{ article.titre }}</h1>
+        {% if article.chapeau %}<p class="art-chapeau">{{ article.chapeau|safe }}</p>{% endif %}
+        {% if article.pastilles %}<ul class="art-pastilles">{% for p in article.pastilles %}<li>{{ p|safe }}</li>{% endfor %}</ul>{% endif %}
+        <p class="art-meta">
+            <time datetime="{{ article.date|date:'Y-m-d' }}">{{ article.date|xp_date }}</time>
+            {% if article.maj %}<span>{% t 'articles.updated' date=article.maj|xp_date %}</span>{% endif %}
+            <span>{% t 'articles.read_time' n=article.minutes %}</span>
+        </p>
+    </header>
+
+    <div class="art-corps">
+{{ article.corps|safe }}
+    </div>
+
+    <footer class="art-pied">
+        <a href="{% url 'articles:liste' %}"><i class="fas fa-arrow-left" aria-hidden="true"></i> {% t 'articles.back' %}</a>
+        <a href="{{ discord_invite }}" rel="noopener"><i class="fab fa-discord" aria-hidden="true"></i> {% t 'articles.discuss' %}</a>
+    </footer>
+</article>
+<script>
+(function () {
+    'use strict';
+    document.querySelectorAll('[data-copier]').forEach(function (bouton) {
+        var libelle = bouton.textContent;
+        bouton.addEventListener('click', function () {
+            var code = bouton.closest('.art-code').querySelector('pre code');
+            if (!code || !navigator.clipboard) return;
+            navigator.clipboard.writeText(code.innerText).then(function () {
+                bouton.textContent = '{% t "articles.copied" %}';
+                setTimeout(function () { bouton.textContent = libelle; }, 1500);
+            });
+        });
+    });
+})();
+</script>
+{% endblock %}
