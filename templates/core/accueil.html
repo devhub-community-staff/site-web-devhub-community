@@ -60,7 +60,9 @@
 .home-row-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.4rem; flex-wrap: wrap; }
 .home-row-head h2 { font-size: 1.7rem; font-weight: 800; margin: 0; color: var(--color-text); }
 .home-row-head span { color: var(--color-text-secondary); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
-.home-row { position: relative; overflow: hidden; }
+/* padding-top compensé par margin-top négatif : le lift au survol (translateY(-2px))
+   des cartes reste dans la zone visible, sinon overflow:hidden rognait la bordure du haut. */
+.home-row { position: relative; overflow: hidden; padding-top: 4px; margin-top: -4px; }
 .home-row-track { display: flex; gap: 1.5rem; align-items: stretch; }
 .home-row-track > * { flex: 0 0 340px; max-width: 340px; }
 .home-row-fade { position: absolute; top: 0; right: 0; bottom: 0; width: 42%; display: flex; align-items: center; justify-content: flex-end; padding-right: 1.5rem; pointer-events: none; background: linear-gradient(90deg, rgba(9, 13, 19, 0) 0%, var(--color-background) 60%); }
