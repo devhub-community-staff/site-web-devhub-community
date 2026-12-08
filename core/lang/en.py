@@ -306,6 +306,13 @@ STRINGS = {
     'dash.bareme_xp'       : 'XP is 14 days',
     'dash.bareme_xp_txt'   : 'Your XP is your points over the last {n} days: it sets your level and unlocks the shop. Nothing is kept for life — what matters is being here now.',
     'dash.maj'             : 'Numbers recomputed every 5 minutes by the bot. Last update: {d} (UTC).',
+    'dash.menu_aria'       : 'Quick access to dashboard sections',
+    'dash.menu_chiffres'   : 'Key numbers',
+    'dash.menu_activite'   : 'Activity',
+    'dash.menu_top_actifs' : 'Most active',
+    'dash.menu_top_xp'     : 'Top XP',
+    'dash.menu_niveaux'    : 'Levels',
+    'dash.menu_bareme'     : 'Scoring',
 
     # --- Dashboard preview on the home page -----------------------------------
     'home.dash_title'    : 'The community in numbers',

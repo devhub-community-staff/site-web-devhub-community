@@ -18,6 +18,27 @@
 .dash-tops-filtre { display: flex; justify-content: flex-end; gap: .4rem; margin-bottom: .8rem; font-size: .82rem; }
 .dash-tops-filtre a { padding: 3px 12px; border-radius: 999px; border: 1px solid var(--color-glass-border); color: var(--color-text-secondary); text-decoration: none; }
 .dash-tops-filtre a.on { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+
+/* Sous-menu d'accès rapide : bandeau FIXE sous la barre de menu principale (ne suit pas
+   le scroll), à gauche comme le contenu, largeur resserrée autour des boutons sur une
+   seule ligne. Mêmes couleurs que la barre de menu (fond/bordure header) : bordure
+   latérale/basse seule (haut "coupé"), coins hauts bruts, coins bas plus arrondis que
+   les autres blocs. La fente entre les deux bandeaux n'est pas transparente : elle est
+   remplie d'un dégradé d'ombre couleur du fond (::before), pour garder l'effet de
+   profondeur même quand la page scrolle derrière. */
+.dash-sous-menu { position: fixed; top: 5.9rem; left: max(2rem, calc(50% - 600px + 2rem)); z-index: 90; }
+.dash-sous-menu::before { content: ""; position: absolute; z-index: -1; pointer-events: none;
+    top: -2rem; left: 0; right: 0; height: 2rem;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--color-background) 45%, black), var(--color-background) 85%); }
+.dash-sous-menu-bandeau { display: inline-flex; flex-wrap: nowrap; gap: .4rem;
+    max-width: calc(100vw - 2rem); overflow-x: auto; padding: .55rem .8rem;
+    background: var(--color-header-bg); border: 1px solid var(--color-border); border-top: none;
+    border-radius: 0 0 16px 16px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 2px 8px 0 var(--color-shadow); }
+.dash-sous-menu a { padding: 3px 12px; border-radius: 999px; border: 1px solid var(--color-glass-border); color: var(--color-text-secondary); text-decoration: none; font-size: .82rem; white-space: nowrap; }
+.dash-sous-menu a:hover, .dash-sous-menu a:focus-visible { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+.dash-kpis, .dash-curve, .dash-block { scroll-margin-top: 150px; }
+@media (max-width: 850px) { .dash-sous-menu { top: 4.85rem; left: max(1rem, calc(50% - 600px + 1rem)); } }
 .dash-block h2 small { font-weight: 500; color: var(--color-text-secondary); font-size: .8rem; margin-left: auto; }
 
 .dash-curve svg { width: 100%; height: auto; display: block; }
@@ -52,6 +73,16 @@
 </style>
 {% endblock %}
 {% block content %}
+<nav class="dash-sous-menu" aria-label="{% t 'dash.menu_aria' %}">
+    <div class="dash-sous-menu-bandeau">
+        <a href="#chiffres">{% t 'dash.menu_chiffres' %}</a>
+        <a href="#activite">{% t 'dash.menu_activite' %}</a>
+        <a href="#top-actifs">{% t 'dash.menu_top_actifs' %}</a>
+        <a href="#top-xp">{% t 'dash.menu_top_xp' %}</a>
+        <a href="#niveaux">{% t 'dash.menu_niveaux' %}</a>
+        <a href="#bareme">{% t 'dash.menu_bareme' %}</a>
+    </div>
+</nav>
 <section class="content-section dash-hero">
     <h1>{% t 'dash.h1' %}</h1>
     <p>{% t 'dash.lead' n=fenetre %}</p>
@@ -59,7 +90,7 @@
 </section>
 
 <section class="content-section" style="padding-top: 0;">
-    <div class="dash-kpis">
+    <div class="dash-kpis" id="chiffres">
         <div class="glass-card dash-kpi">
             <div class="k-label"><i class="fas fa-users"></i> {% t 'dash.kpi_membres' %}</div>
             <div class="k-value">{% if serveur %}{{ serveur.membres_humains|xp_int }}{% else %}—{% endif %}</div>
@@ -82,7 +113,7 @@
         </div>
     </div>
 
-    <div class="glass-card dash-block dash-curve" style="margin-bottom: 2rem;">
+    <div class="glass-card dash-block dash-curve" id="activite" style="margin-bottom: 2rem;">
         <h2><i class="fas fa-chart-area"></i> {% t 'dash.courbe_titre' %} <small>{% t 'dash.courbe_total' p=c_total|xp_fmt %}</small></h2>
         {% if c_total > 0 %}
         <svg viewBox="0 -4 {{ c_larg }} {{ c_haut_vb }}" preserveAspectRatio="none" role="img" aria-label="{% t 'dash.courbe_titre' %}">
@@ -110,7 +141,7 @@
         <a href="?staff=1" class="{% if avec_staff %}on{% endif %}"{% if avec_staff %} aria-current="true"{% endif %}>{% t 'dash.avec_staff' %}</a>
     </div>
     <div class="dash-grid2">
-        <div class="glass-card dash-block">
+        <div class="glass-card dash-block" id="top-actifs">
             <h2><i class="fas fa-fire"></i> {% t 'dash.top_actifs' n=fenetre %}</h2>
             {% if not devhub_user %}
             {# Compte non lié : les classements ne sont pas rendus, seulement le verrou #}
@@ -131,7 +162,7 @@
             {% else %}<p class="dash-vide">{% t 'dash.bientot' %}</p>{% endif %}
         </div>
 
-        <div class="glass-card dash-block">
+        <div class="glass-card dash-block" id="top-xp">
             <h2><i class="fas fa-trophy"></i> {% t 'dash.top_xp' %}</h2>
             {% if not devhub_user %}
             {% include "membres/verrou.html" with lignes='12345' %}
@@ -151,7 +182,7 @@
             {% else %}<p class="dash-vide">{% t 'dash.bientot' %}</p>{% endif %}
         </div>
 
-        <div class="glass-card dash-block">
+        <div class="glass-card dash-block" id="niveaux">
             <h2><i class="fas fa-layer-group"></i> {% t 'dash.niveaux_titre' %}</h2>
             <div class="dash-niveaux">
                 {% for n in niveaux %}
@@ -164,7 +195,7 @@
             </div>
         </div>
 
-        <div class="glass-card dash-block">
+        <div class="glass-card dash-block" id="bareme">
             <h2><i class="fas fa-book-open"></i> {% t 'dash.bareme_titre' %}</h2>
             <div class="dash-bareme">
                 <div><b>{% t 'dash.bareme_msg' %}</b>{% t 'dash.bareme_msg_txt' %}</div>

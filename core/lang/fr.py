@@ -689,6 +689,13 @@ STRINGS = {
     'dash.bareme_xp'       : 'L\'XP, c\'est {n} jours',
     'dash.bareme_xp_txt'   : 'Ton XP, c\'est tes points des {n} derniers jours : elle donne ton niveau et débloque le shop. Rien n\'est acquis à vie — ce qui compte, c\'est d\'être là maintenant.',
     'dash.maj'             : 'Chiffres recalculés toutes les 5 minutes par le bot. Dernière mise à jour : {d} (UTC).',
+    'dash.menu_aria'       : 'Accès rapide aux sections du dashboard',
+    'dash.menu_chiffres'   : 'Chiffres clés',
+    'dash.menu_activite'   : 'Activité',
+    'dash.menu_top_actifs' : 'Plus actifs',
+    'dash.menu_top_xp'     : 'Top XP',
+    'dash.menu_niveaux'    : 'Niveaux',
+    'dash.menu_bareme'     : 'Barème',
 
     # --- Aperçu du dashboard sur l\'accueil -----------------------------------
     'home.dash_title'    : 'La communauté en chiffres',
