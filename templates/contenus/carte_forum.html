@@ -10,7 +10,7 @@
         <span class="forum-meta">
             {% if forum %}<span class="forum-nom">{{ forum }}</span>{% endif %}
             {% if langage %}<span>{{ langage }}</span>{% endif %}
-            {% if post.created_at %}<time datetime="{{ post.created_at|date:'Y-m-d' }}">{{ post.created_at|date_courte }}</time>{% endif %}
+            {% with quand=post.activite|default:post.created_at %}{% if quand %}<time datetime="{{ quand|date:'Y-m-d' }}">{{ quand|date_courte }}</time>{% endif %}{% endwith %}
             {% if notice %}<span>{{ notice }}</span>{% endif %}
         </span>
         {% if lien %}<a class="forum-lien" href="{{ lien }}" target="_blank" rel="noopener">{% t 'forum.voir_discord' %} <i class="fab fa-discord" aria-hidden="true"></i></a>{% endif %}
