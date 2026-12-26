@@ -1,5 +1,9 @@
 {% extends "base.html" %}{% load seo %}
 {# Page d'un article (contenu en base, écrit depuis le panel). Le corps est déjà rendu par articles/rendu.py. #}
+{% block head_initial %}{% if apercu %}
+<meta http-equiv="Content-Security-Policy" content="script-src 'nonce-{{ jeton_apercu }}'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<script nonce="{{ jeton_apercu }}" data-scroll="{{ deplacement_apercu }}">{% include_static 'js/editeur_apercu.js' %}</script>
+{% endif %}{% endblock %}
 {% block head %}
 <style>{% include_static 'css/articles.css' %}</style>
 <meta property="article:published_time" content="{{ article.date|date:'Y-m-d' }}">
@@ -32,6 +36,7 @@
         <a href="{{ discord_invite }}" rel="noopener"><i class="fab fa-discord" aria-hidden="true"></i> {% t 'articles.discuss' %}</a>
     </footer>
 </article>
+{% if not apercu %}
 <script>
 (function () {
     'use strict';
@@ -48,4 +53,5 @@
     });
 })();
 </script>
+{% endif %}
 {% endblock %}

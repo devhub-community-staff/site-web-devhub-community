@@ -171,6 +171,19 @@ def valider(d: dict, article: Article | None) -> dict:
     return erreurs
 
 
+class PublicationNonAutorisee(Exception):
+    """Une opération requiert la capacité Publication."""
+
+
+def exige_publication(statut_actuel: str | None, statut_vise: str) -> bool:
+    """Protège les publications et les transitions vers l'archive."""
+    return (
+        statut_actuel == Article.PUBLIE
+        or statut_vise == Article.PUBLIE
+        or (statut_vise == Article.ARCHIVE and statut_actuel != Article.ARCHIVE)
+    )
+
+
 class ConflitVersion(Exception):
     """Quelqu'un a enregistré l'article entre l'ouverture du formulaire et l'envoi."""
 
@@ -179,15 +192,20 @@ class ConflitVersion(Exception):
         self.article = article
 
 
-def enregistrer(article: Article | None, d: dict, version_lue: int | None, membre: dict, resume: str = "") -> Article:
+def enregistrer(article: Article | None, d: dict, version_lue: int | None, membre: dict, resume: str = "", *, publication_autorisee: bool = False) -> Article:
     """
     Crée ou met à jour l'article (d validé) et écrit sa révision, dans une transaction.
     Lève ConflitVersion si la version en base n'est plus celle que le formulaire a lue.
+    Vérifie les droits de publication et la version à partir de l'état verrouillé.
     """
     with transaction.atomic():
         if article is not None:
             article = Article.objects.select_for_update().get(pk=article.pk)
-            if version_lue is not None and article.version != version_lue:
+        statut_actuel = article.statut if article is not None else None
+        if not publication_autorisee and exige_publication(statut_actuel, d["statut"]):
+            raise PublicationNonAutorisee
+        if article is not None:
+            if article.version != version_lue:
                 raise ConflitVersion(article)
             ancien_slug = article.slug if article.slug != d["slug"] else None
             article.version += 1
@@ -219,6 +237,6 @@ def creer_depuis(donnees: dict, membre: dict) -> Article:
     if erreurs:
         raise ValueError(erreurs)
     try:
-        return enregistrer(None, d, None, membre, resume="Import")
+        return enregistrer(None, d, None, membre, resume="Import", publication_autorisee=True)
     except IntegrityError as e:
         raise ValueError({"slug": str(e)}) from e

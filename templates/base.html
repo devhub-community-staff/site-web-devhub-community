@@ -2,8 +2,10 @@
 {# Variables attendues des vues : page_title, page_description (facultatif), page_robots (facultatif), #}
 {# canonical_url (facultatif), has_en=False si la page n'existe pas en anglais, page_untranslated=True si FR seulement. #}
 <!DOCTYPE html>
-<html lang="{{ lang }}">
+<html lang="{{ lang }}"{% if theme_apercu %} data-theme="{{ theme_apercu }}"{% endif %}>
 <head>
+    {% block head_initial %}{% endblock %}
+    {% if not theme_apercu %}
     <script>
     (function() {
         var saved = localStorage.getItem('devhub_theme');
@@ -11,6 +13,7 @@
         document.documentElement.setAttribute('data-theme', theme);
     })();
     </script>
+    {% endif %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {% if page_title %}{% t 'site.title_suffix' as suffixe %}<title>{{ page_title }}{{ suffixe }}</title>{% else %}<title>{% t 'site.title_default' %}</title>{% endif %}

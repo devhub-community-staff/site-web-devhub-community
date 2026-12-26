@@ -34,14 +34,17 @@ def article(request, slug: str):
     return rendre_page(request, services.page(a, lang))
 
 
-def rendre_page(request, p: dict, apercu: bool = False):
+def rendre_page(request, p: dict, *, jeton_apercu="", theme_apercu="", deplacement_apercu="0"):
     """Page d'un article (aussi utilisée par l'aperçu de l'éditeur du panel)."""
     return render(request, "articles/article.html", {
         "page_title": p["titre_page"],
         "page_description": p["description"],
         "page_image": p["image"],
-        "page_robots": "noindex, nofollow" if (p["noindex"] or apercu) else "",
+        "page_robots": "noindex, nofollow" if (p["noindex"] or jeton_apercu) else "",
         "has_en": p["has_en"],
         "article": p,
-        "apercu": apercu,
+        "apercu": bool(jeton_apercu),
+        "jeton_apercu": jeton_apercu,
+        "theme_apercu": theme_apercu,
+        "deplacement_apercu": deplacement_apercu,
     })
